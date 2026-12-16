@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { skills } from '../data/site';
+const icons = { ai: 'cpu', game: 'gamepad', web: 'code' } as const;
+---
+
+<section id="skill" class="relative py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHead
+      label="02 / Skill"
+      title="Alat yang saya pakai dan pelajari."
+      text="Dikelompokkan sesuai bidang. Daftar ini terus diperbarui seiring belajar."
+    />
+    <div data-stagger class="grid gap-5 md:grid-cols-3">
+      {
+        skills.map((s) => (
+          <article
+            data-tilt
+            class="card group relative overflow-hidden p-6 transition-transform duration-200 will-change-transform"
+            style={`--accent: var(--${s.accent})`}
+          >
+            <div
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style="background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%)"
+            />
+            <div
+              class="mb-5 grid size-12 place-items-center rounded-xl"
+              style="background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent)"
+            >
+              <Icon name={icons[s.accent as keyof typeof icons]} size={24} />
+            </div>
+            <h3 class="text-xl font-semibold">{s.group}</h3>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {s.items.map((i) => (
+                <li class="chip">{i}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Teks berjalan -->
+  <div class="mt-20 overflow-hidden border-y border-line py-5" aria-hidden="true">
+    <div class="marquee flex w-max gap-10 font-mono text-2xl font-semibold text-muted/60 md:text-3xl">
+      {
+        [0, 1].map(() =>
+          ['Python', 'Unity', 'Godot', 'LLM', 'C#', 'GDScript', 'TypeScript', 'Astro', 'Three.js', 'GSAP'].map(
+            (t) => (
+              <span class="flex items-center gap-10">
+                {t}
+                <span class="text-ai">✦</span>
+              </span>
+            ),
+          ),
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    animation: marquee 32s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

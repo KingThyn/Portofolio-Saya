@@ -1,0 +1,17 @@
+{
+  "name": "Lutfi Muzaky Arif · Portofolio",
+  "short_name": "Lutfi",
+  "description": "Portofolio AI Engineer & Game Developer",
+  "lang": "id",
+  "start_url": "/Portofolio-Saya/",
+  "scope": "/Portofolio-Saya/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "icons": [
+    { "src": "/Portofolio-Saya/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Portofolio-Saya/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/Portofolio-Saya/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

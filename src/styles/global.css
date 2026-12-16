@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* ---------- Warna tema (gelap default, terang lewat data-theme) ---------- */
+:root {
+  --bg: #07080d;
+  --surface: #0e1018;
+  --surface-2: #161925;
+  --line: rgb(255 255 255 / 0.08);
+  --text: #e9ebf3;
+  --muted: #8d92a8;
+  --ai: #4cf0d0;
+  --game: #ff5fa8;
+  --web: #b4f05a;
+  --glow: rgb(76 240 208 / 0.18);
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #f5f5f0;
+  --surface: #ffffff;
+  --surface-2: #eceee8;
+  --line: rgb(10 12 20 / 0.1);
+  --text: #12131a;
+  --muted: #565b6c;
+  --ai: #0b8f7c;
+  --game: #d0256f;
+  --web: #4d7c0f;
+  --glow: rgb(11 143 124 / 0.14);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-ai: var(--ai);
+  --color-game: var(--game);
+  --color-web: var(--web);
+  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+/* Perpindahan halaman yang mulus (View Transitions lintas halaman) */
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--ai);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Latar berbintik halus */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--ai);
+  color: #04110e;
+  box-shadow: 0 0 0 0 var(--glow);
+}
+.btn-primary:hover {
+  box-shadow: 0 0 32px 4px var(--glow);
+}
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.btn-ghost:hover {
+  border-color: var(--ai);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--ai), var(--game));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ai);
+}
+
+/* Kursor kustom hanya di perangkat dengan mouse */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--ai);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transition:
+    width 0.25s,
+    height 0.25s,
+    margin 0.25s,
+    opacity 0.3s,
+    background 0.25s;
+}
+.cursor-ring.is-active {
+  opacity: 1;
+}
+.cursor-ring.is-hover {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: var(--glow);
+}
+
+/* Ruang untuk navigasi bawah di HP, termasuk area aman (notch/home bar) */
+.pb-safe-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .pb-safe-nav {
+    padding-bottom: 0;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
