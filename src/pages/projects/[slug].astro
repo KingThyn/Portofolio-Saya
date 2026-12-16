@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, statuses, url, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={`${d.title} | ${site.name}`} description={d.summary}>
+  <article class="mx-auto max-w-3xl px-5 pt-28 pb-20" style={`--accent: var(--${d.category})`}>
+    <a href={`${url()}#project`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-text">
+      <Icon name="arrowLeft" size={16} /> Kembali ke project
+    </a>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+      <span class="chip" style="color: var(--accent)">{categories[d.category].long}</span>
+      <span class="chip">{statuses[d.status]}</span>
+      {d.engine && <span class="chip">{d.engine}</span>}
+    </div>
+    <h1
+      class="mt-5 text-[clamp(2.2rem,6vw,3.6rem)] leading-tight font-bold tracking-tight"
+      style={`view-transition-name: title-${project.id}`}
+    >
+      {d.title}
+    </h1>
+    <p class="mt-4 text-lg text-muted">{d.summary}</p>
+
+    {
+      d.placeholder && (
+        <div class="mt-8 rounded-2xl border border-dashed p-5 text-sm" style="border-color: var(--accent)">
+          <p class="font-semibold" style="color: var(--accent)">
+            Slot ini masih kosong
+          </p>
+          <p class="mt-1 text-muted">
+            Project ini sedang direncanakan. Halaman akan diperbarui begitu project-nya selesai.
+          </p>
+        </div>
+      )
+    }
+
+    {
+      (d.repo || d.demo) && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          {d.demo && (
+            <a href={d.demo} target="_blank" rel="noopener" class="btn btn-primary">
+              Lihat demo <Icon name="external" size={16} />
+            </a>
+          )}
+          {d.repo && (
+            <a href={d.repo} target="_blank" rel="noopener" class="btn btn-ghost">
+              <Icon name="github" size={16} /> Kode sumber
+            </a>
+          )}
+        </div>
+      )
+    }
+
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {d.tech.map((t) => <li class="chip">{t}</li>)}
+    </ul>
+
+    <div class="prose-body mt-12">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style is:global>
+  .prose-body {
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+  .prose-body > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-body h2 {
+    margin-top: 2em;
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .prose-body ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-body li + li {
+    margin-top: 0.4em;
+  }
+  .prose-body code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 0.1em 0.4em;
+    border-radius: 0.4em;
+    color: var(--text);
+  }
+  .prose-body strong,
+  .prose-body em {
+    color: var(--text);
+  }
+</style>

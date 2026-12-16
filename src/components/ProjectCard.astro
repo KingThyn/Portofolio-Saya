@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { categories, statuses, url } from '../data/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const d = project.data;
+const icon = { ai: 'cpu', game: 'gamepad', web: 'code' }[d.category] as 'cpu' | 'gamepad' | 'code';
+---
+
+<a
+  href={url(`projects/${project.id}/`)}
+  data-tilt
+  data-category={d.category}
+  class:list={[
+    'card group relative flex h-full flex-col overflow-hidden transition-[transform,border-color] duration-200 will-change-transform hover:border-[var(--accent)]',
+    d.placeholder && 'border-dashed',
+  ]}
+  style={`--accent: var(--${d.category})`}
+>
+  <div
+    class="relative grid aspect-[16/10] place-items-center overflow-hidden border-b border-line"
+    style="background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%), var(--surface-2)"
+  >
+    <div class="bg-grid absolute inset-0 opacity-70"></div>
+    <span
+      class="relative grid size-16 place-items-center rounded-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+      style="background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent)"
+    >
+      <Icon name={icon} size={30} />
+    </span>
+    <span class="chip absolute left-3 top-3 !bg-surface/80 backdrop-blur" style="color: var(--accent)">
+      {categories[d.category].label}{d.engine && ` · ${d.engine}`}
+    </span>
+    <span class="chip absolute right-3 top-3 !bg-surface/80 backdrop-blur">
+      {statuses[d.status]}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-lg font-semibold" style={`view-transition-name: title-${project.id}`}>{d.title}</h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{d.summary}</p>
+    <ul class="mt-4 flex flex-wrap gap-1.5">
+      {d.tech.slice(0, 4).map((t) => <li class="chip !text-[0.7rem]">{t}</li>)}
+    </ul>
+    <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium" style="color: var(--accent)">
+      {d.placeholder ? 'Lihat rencana' : 'Lihat detail'}
+      <Icon name="arrowRight" size={16} class="transition-transform group-hover:translate-x-1" />
+    </span>
+  </div>
+</a>

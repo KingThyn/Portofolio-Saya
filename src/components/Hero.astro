@@ -1,0 +1,123 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="beranda" class="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
+  <div class="bg-grid pointer-events-none absolute inset-0 opacity-60"></div>
+  <div
+    class="pointer-events-none absolute -right-32 top-1/4 size-[36rem] rounded-full opacity-30 blur-3xl"
+    style="background: radial-gradient(circle, var(--ai), transparent 65%)"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -left-40 bottom-0 size-[30rem] rounded-full opacity-20 blur-3xl"
+    style="background: radial-gradient(circle, var(--game), transparent 65%)"
+  >
+  </div>
+
+  <!-- Kanvas 3D (dimuat belakangan, mati otomatis di perangkat lemah) -->
+  <div
+    data-hero3d
+    class="absolute inset-0 opacity-0 transition-opacity duration-1000 md:left-[40%] md:[&.opacity-45]:opacity-100"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto w-full max-w-6xl px-5">
+    <p data-hero-fade class="chip mb-6 w-fit">
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-ai opacity-70"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-ai"></span>
+      </span>
+      Sedang belajar &amp; membangun
+    </p>
+
+    <h1
+      data-split
+      class="max-w-3xl text-[clamp(2.6rem,9vw,6.2rem)] leading-[0.95] font-bold tracking-tight"
+    >
+      {site.name}
+    </h1>
+
+    <p data-hero-fade class="mt-6 font-mono text-lg sm:text-xl">
+      <span class="text-muted">&gt;</span>
+      <span class="text-gradient font-semibold" data-typed data-words={JSON.stringify(site.roles)}
+        >{site.roles[0]}</span
+      ><span class="ml-0.5 inline-block w-[0.6ch] animate-pulse bg-ai">&nbsp;</span>
+    </p>
+
+    <p data-hero-fade class="mt-5 max-w-xl text-base text-muted sm:text-lg">{site.tagline}</p>
+
+    <div data-hero-fade class="mt-9 flex flex-wrap gap-3">
+      <a href="#project" class="btn btn-primary">
+        Lihat project <Icon name="arrowRight" size={18} />
+      </a>
+      <a href="#main" class="btn btn-ghost">
+        <Icon name="gamepad" size={18} /> Main mini game
+      </a>
+    </div>
+
+    <ul data-hero-fade class="mt-12 flex flex-wrap gap-2" aria-label="Teknologi utama">
+      {['Python', 'LLM', 'Unity', 'Godot', 'C#', 'TypeScript'].map((t) => <li class="chip">{t}</li>)}
+    </ul>
+  </div>
+
+  <a
+    href="#tentang"
+    class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs text-muted md:flex"
+    aria-label="Scroll ke bagian tentang"
+  >
+    scroll
+    <span class="h-10 w-px overflow-hidden bg-line">
+      <span class="block h-1/2 w-full animate-[drop_1.6s_ease-in-out_infinite] bg-ai"></span>
+    </span>
+  </a>
+</section>
+
+<style>
+  @keyframes drop {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(200%);
+    }
+  }
+</style>
+
+<script>
+  // Efek teks diketik untuk peran
+  const el = document.querySelector<HTMLElement>('[data-typed]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words: string[] = JSON.parse(el.dataset.words || '[]');
+    let w = 0, c = words[0].length, deleting = true;
+    const tick = () => {
+      const word = words[w];
+      c += deleting ? -1 : 1;
+      el.textContent = word.slice(0, c);
+      let delay = deleting ? 45 : 85;
+      if (!deleting && c === word.length) { deleting = true; delay = 1800; }
+      else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+      setTimeout(tick, delay);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  // Muat Three.js hanya bila perangkat sanggup
+  const host = document.querySelector<HTMLElement>('[data-hero3d]');
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  const capable =
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !nav.connection?.saveData &&
+    (nav.hardwareConcurrency ?? 4) > 2 &&
+    (nav.deviceMemory ?? 4) >= 2;
+  if (host && capable) {
+    const start = () =>
+      import('../scripts/hero3d').then(({ mountHero3D }) => {
+        if (mountHero3D(host)) host.classList.replace('opacity-0', 'opacity-45');
+      });
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+    else setTimeout(start, 600);
+  }
+</script>

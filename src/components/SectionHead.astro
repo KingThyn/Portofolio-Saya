@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  text?: string;
+}
+const { label, title, text } = Astro.props;
+---
+
+<div data-reveal class="mb-12 max-w-2xl">
+  <p class="section-label mb-3">{label}</p>
+  <h2 class="text-[clamp(2rem,5vw,3.2rem)] leading-tight font-bold tracking-tight">{title}</h2>
+  {text && <p class="mt-4 text-muted sm:text-lg">{text}</p>}
+</div>

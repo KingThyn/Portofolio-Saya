@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  { id: 'all', label: 'Semua' },
+  { id: 'ai', label: 'AI' },
+  { id: 'game', label: 'Game' },
+  { id: 'web', label: 'Web' },
+];
+const count = (id: string) => (id === 'all' ? projects.length : projects.filter((p) => p.data.category === id).length);
+---
+
+<section id="project" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
+  <SectionHead
+    label="03 / Project"
+    title="Project AI, game, dan web."
+    text="Kartu bergaris putus-putus adalah slot yang disiapkan untuk project yang sedang direncanakan."
+  />
+
+  <div data-reveal role="tablist" aria-label="Filter project" class="mb-8 flex flex-wrap gap-2">
+    {
+      filters.map((f, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-filter={f.id}
+          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-text aria-selected:border-ai aria-selected:bg-ai aria-selected:text-black"
+        >
+          {f.label} <span class="ml-1 font-mono text-xs opacity-70">{count(f.id)}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Di HP: geser ke samping. Di desktop: grid. -->
+  <ul
+    data-project-list
+    class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3"
+  >
+    {
+      projects.map((p) => (
+        <li data-category={p.data.category} class="w-[82%] shrink-0 snap-center sm:w-[60%] md:w-auto">
+          <ProjectCard project={p} />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-2 text-center font-mono text-xs text-muted md:hidden">← geser untuk melihat lainnya →</p>
+</section>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-project-list] > li')];
+  const list = document.querySelector<HTMLElement>('[data-project-list]');
+  const apply = (id: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === id)));
+    items.forEach((li) => (li.hidden = id !== 'all' && li.dataset.category !== id));
+    list?.scrollTo({ left: 0 });
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      const id = b.dataset.filter!;
+      if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        doc.startViewTransition(() => apply(id));
+      } else apply(id);
+    }),
+  );
+</script>

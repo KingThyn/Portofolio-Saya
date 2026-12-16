@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { site, url, categories } from '../data/site';
+import { navItems } from '../data/nav';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+type Item = { label: string; hint: string; href?: string; action?: string; external?: boolean };
+const items: Item[] = [
+  ...navItems.map((n) => ({ label: n.label, hint: 'Bagian', href: `${url()}#${n.id}` })),
+  ...projects.map((p) => ({
+    label: p.data.title,
+    hint: `Project ${categories[p.data.category].label}`,
+    href: url(`projects/${p.id}/`),
+  })),
+  { label: 'Ganti tema terang/gelap', hint: 'Aksi', action: 'theme' },
+  { label: 'Salin alamat email', hint: 'Aksi', action: 'copy-email' },
+  { label: 'Kirim email', hint: 'Kontak', href: `mailto:${site.email}`, external: true },
+  ...site.socials.map((s) => ({ label: `Buka ${s.label}`, hint: 'Tautan', href: s.href, external: true })),
+];
+---
+
+<dialog
+  id="palette"
+  class="m-auto mt-[12vh] w-[min(92vw,560px)] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-text shadow-2xl"
+  aria-label="Pencarian cepat"
+  data-email={site.email}
+>
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <Icon name="search" class="text-muted" />
+    <input
+      type="text"
+      data-palette-input
+      placeholder="Cari bagian, project, atau aksi..."
+      class="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="palette-list"
+    />
+    <button type="button" data-palette-close class="rounded-md p-1 text-muted hover:text-text" aria-label="Tutup">
+      <Icon name="x" size={18} />
+    </button>
+  </div>
+  <ul id="palette-list" role="listbox" class="max-h-[50vh] overflow-y-auto p-2">
+    {
+      items.map((item) => (
+        <li role="option" aria-selected="false" data-palette-item data-label={item.label.toLowerCase()}>
+          {item.href ? (
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener' : undefined}
+              class="flex items-center justify-between rounded-lg px-3 py-2.5"
+            >
+              <span>{item.label}</span>
+              <span class="font-mono text-xs text-muted">{item.hint}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-action={item.action}
+              class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left"
+            >
+              <span>{item.label}</span>
+              <span class="font-mono text-xs text-muted">{item.hint}</span>
+            </button>
+          )}
+        </li>
+      ))
+    }
+    <li data-palette-empty hidden class="px-3 py-6 text-center text-sm text-muted">Tidak ada hasil.</li>
+  </ul>
+  <div class="flex gap-4 border-t border-line px-4 py-2 font-mono text-[0.7rem] text-muted">
+    <span>↑↓ pilih</span><span>Enter buka</span><span>Esc tutup</span>
+  </div>
+</dialog>
+
+<style>
+  [data-palette-item][aria-selected='true'] > * {
+    background: var(--surface-2);
+    color: var(--ai);
+  }
+  dialog[open] {
+    animation: pop 0.18s ease-out;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+</style>
