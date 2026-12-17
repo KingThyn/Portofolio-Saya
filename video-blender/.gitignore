@@ -1,0 +1,8 @@
+.venv-blender/
+render/
+hasil/
+*.blend
+*.blend1
+dialog.json
+suara/*
+!suara/BACA.md

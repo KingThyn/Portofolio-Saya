@@ -5,6 +5,8 @@ Isi folder:
 - `NASKAH.md`: naskah dan teks voice over.
 - `subtitle.srt`: subtitle per 3 kata, siap diimpor ke CapCut.
 - `pratinjau.png`: contoh tampilan tiap adegan.
+- `PROMPT_CLOUD.md`, `jalankan_cloud.sh`, `rakit_video.py`: render otomatis di cloud + gabung voice over.
+- `suara/`: tempat file voice over (lihat `suara/BACA.md`).
 
 Butuh **Blender 4.2 atau lebih baru** (sudah diuji di Blender 5.3). Unduh gratis di blender.org.
 
@@ -72,6 +74,10 @@ blender -b -P buat_video.py -- --render --preview
 ```
 
 Di Windows, ganti `blender` dengan path lengkapnya, misalnya `"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"`.
+
+### Render di cloud (tanpa komputer sendiri)
+
+Lihat **`PROMPT_CLOUD.md`**: satu prompt untuk sesi Claude Code di cloud. Prompt itu merender video, memasang voice over (upload file Anda, atau dibuat otomatis), menambah subtitle, lalu mengirim MP4 jadinya. Langkah 4 di bawah tidak perlu lagi kalau memakai cara ini.
 
 ## Langkah 4: Suara & subtitle (CapCut)
 

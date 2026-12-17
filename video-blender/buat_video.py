@@ -12,6 +12,8 @@ Cara pakai (lihat CARA_RENDER.md untuk detail):
 Atau lewat terminal (tanpa membuka jendela Blender):
   blender -b -P buat_video.py -- --render            (render penuh 1080x1920)
   blender -b -P buat_video.py -- --render --preview  (render cepat 540x960)
+  blender -b -P buat_video.py -- --render --cloud    (server tanpa GPU: 540x960, 15 fps,
+                                                      PNG per frame, bisa dilanjutkan)
 
 Semua isi cerita (adegan, dialog, waktu) ada di bagian "NASKAH" di bawah.
 Ubah teks/waktunya di situ, jalankan ulang skrip, dan animasi mulut,
@@ -20,6 +22,7 @@ ekspresi, serta file subtitle (.srt) ikut menyesuaikan.
 
 import bpy
 import bmesh
+import json
 import math
 import os
 import sys
@@ -732,7 +735,7 @@ def tulis_srt(path, kata_per_baris=3):
 # ============================================================================
 # PENGATURAN RENDER
 # ============================================================================
-def atur_render(frame_akhir, preview=False):
+def atur_render(frame_akhir, preview=False, cloud=False):
     sc = bpy.context.scene
     r = sc.render
     mesin = [e.identifier for e in r.bl_rna.properties["engine"].enum_items]
@@ -761,6 +764,35 @@ def atur_render(frame_akhir, preview=False):
     r.ffmpeg.constant_rate_factor = 'HIGH'
     r.ffmpeg.audio_codec = 'NONE'
     r.filepath = "//render/video_charger_"
+
+    if cloud:
+        # Mode server tanpa GPU (OpenGL software): dibuat ringan supaya selesai ~1,5 jam.
+        # - 540x960, nanti di-upscale ke 1080x1920 oleh rakit_video.py
+        # - frame_step 2 = animasi "on twos" (15 gambar/detik), gaya umum kartun
+        # - PNG per frame + tanpa timpa: kalau render terputus, jalankan ulang
+        #   dan Blender melanjutkan dari frame yang belum ada.
+        r.resolution_percentage = 50
+        sc.frame_step = 2
+        try:
+            sc.eevee.taa_render_samples = 8
+            sc.eevee.use_raytracing = False
+            sc.eevee.shadow_ray_count = 1
+            sc.eevee.shadow_step_count = 1
+        except Exception:
+            pass
+        try:
+            r.image_settings.media_type = 'IMAGE'
+        except Exception:
+            pass
+        r.image_settings.file_format = 'PNG'
+        r.image_settings.color_mode = 'RGB'
+        r.image_settings.compression = 15
+        r.use_overwrite = False
+        r.use_placeholder = True
+        r.filepath = "//render/frames/"
+        if os.environ.get("RENTANG_FRAME"):          # uji sebagian, mis. RENTANG_FRAME=150-300
+            awal, akhir = os.environ["RENTANG_FRAME"].split("-")
+            sc.frame_start, sc.frame_end = int(awal), int(akhir)
 
 
 def folder_kerja():
@@ -850,13 +882,17 @@ def main():
     raka.animasi_wajah(frame_akhir)
     nia.animasi_wajah(frame_akhir)
 
-    atur_render(frame_akhir, preview)
+    atur_render(frame_akhir, preview, cloud="--cloud" in LATAR_BELAKANG)
     sc = bpy.context.scene
     sc.frame_set(1)
 
     # Simpan file .blend dan subtitle di folder yang sama dengan skrip ini
     folder = folder_kerja()
     tulis_srt(os.path.join(folder, "subtitle.srt"))
+    with open(os.path.join(folder, "dialog.json"), "w", encoding="utf-8") as fh:
+        json.dump({"durasi": DURASI, "fps": FPS,
+                   "dialog": [{"mulai": a, "selesai": b, "pembicara": p, "teks": t}
+                              for a, b, p, t in DIALOG]}, fh, ensure_ascii=False, indent=2)
     if not bpy.data.filepath or "--render" in LATAR_BELAKANG:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(folder, "video_charger.blend"))
     print(f"[OK] Adegan selesai dibuat: {frame_akhir} frame ({DURASI} detik @ {FPS} fps)")
