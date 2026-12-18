@@ -1,6 +1,6 @@
 import { initMotion, scrollToHash } from './motion';
 import { initPalette } from './palette';
-import { initRetroCursor } from './cursor';
+import { initMonsterCursor } from './cursor';
 
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -75,8 +75,8 @@ if (sections.length) {
   sections.forEach((s) => io.observe(s));
 }
 
-/* ---------- Kursor retro hijau ---------- */
-initRetroCursor();
+/* ---------- Kursor monster hijau ---------- */
+initMonsterCursor();
 
 /* ---------- Kartu miring (tilt) mengikuti mouse ---------- */
 if (finePointer) {

@@ -1,72 +1,75 @@
-/* ---------- Kursor retro hijau (pixel art) ----------
- * Menggantikan kursor bawaan di perangkat dengan mouse:
- * - panah pixel yang mengikuti mouse tanpa jeda, sedikit miring sesuai kecepatan
- * - jejak kotak pixel yang menyusul seperti ekor ular
- * - berubah jadi tangan pixel di atas tautan/tombol dan caret berkedip di kolom teks
- * - ledakan pixel saat klik
+/* ---------- Kursor monster hijau (pixel art) ----------
+ * Menggantikan kursor bawaan di perangkat dengan mouse/pen:
+ * - titik bidik pixel kecil tepat di posisi mouse (supaya klik tetap presisi)
+ * - monster pixel hijau yang mengikuti dengan gerak pegas, berjalan (kaki bergantian),
+ *   menghadap arah gerak, matanya melirik ke kursor, dan sesekali berkedip
+ * - di atas tautan/tombol mulutnya menganga lapar; saat klik ia "mengunyah" + percikan pixel
+ * - di kolom teks titik bidik berganti jadi caret berkedip
  */
 
-// Gambar pixel: B = garis tepi, G = hijau, L = kilap
-const ARROW_PX = [
-  'B...........',
-  'BB..........',
-  'BLB.........',
-  'BLGB........',
-  'BLGGB.......',
-  'BLGGGB......',
-  'BLGGGGB.....',
-  'BLGGGGGB....',
-  'BLGGGGGGB...',
-  'BLGGGGGGGB..',
-  'BLGGGGGGGGB.',
-  'BLGGGGGGBBBB',
-  'BLGGBGGB....',
-  'BLGB.BGGB...',
-  'BLB..BGGB...',
-  'BB....BGGB..',
-  'B.....BGGB..',
-  '.......BB...',
+// Kode warna pixel: B tepi, G hijau, D hijau gelap, L kilap, W putih, M rongga mulut, R lidah
+const BODY = [
+  '.BB........BB.',
+  '.BGB......BGB.',
+  '..BGBBBBBBGB..',
+  '.BLLGGGGGGGGB.',
+  '.BLGGWWWGGGDB.',
+  '.BLGWWWWWGGDB.',
+  '.BGGWWWWWGGDB.',
+  '.BGGWWWWWGGDB.',
+  '.BGGGWWWGGGDB.',
+];
+const MOUTH_CLOSED = [
+  '.BGGGGGGGGGDB.',
+  '.BGBBBBBBBBDB.',
+  '.BGGWGGGGWGDB.',
+];
+const MOUTH_OPEN = [
+  '.BGBBBBBBBBDB.',
+  '.BGBWMMMMWBDB.',
+  '.BGBMRRRRMBDB.',
+];
+const BOTTOM = ['..BDDDDDDDDB..'];
+const LEGS_A = ['..BGB....BGB..', '..BBB....BBB..'];
+const LEGS_B = ['...BGB..BGB...', '...BBB..BBB...'];
+// Kelopak mata saat berkedip (menutup area putih mata)
+const LID = [
+  '..............',
+  '..............',
+  '..............',
+  '..............',
+  '.....GGG......',
+  '....GGGGG.....',
+  '....BBBBB.....',
+  '....GGGGG.....',
+  '.....GGG......',
 ];
 
-const HAND_PX = [
-  '.....BB.........',
-  '....BLGB........',
-  '....BLGB........',
-  '....BLGB........',
-  '....BLGBBB......',
-  '....BLGBGGBBB...',
-  '....BLGBGGBGGBB.',
-  '.BB.BLGBGGBGGBGB',
-  'BLGBBLGGGGGGGGGB',
-  'BLGGBLGGGGGGGGGB',
-  '.BGGGLGGGGGGGGGB',
-  '..BGGGGGGGGGGGGB',
-  '..BGGGGGGGGGGGB.',
-  '...BGGGGGGGGGGB.',
-  '...BGGGGGGGGGB..',
-  '....BGGGGGGGGB..',
-  '....BGGGGGGGGB..',
-  '....BBBBBBBBBB..',
-];
+const W = 14;
+const H = BODY.length + 3 + BOTTOM.length + 2; // 15
+const SCALE = 3;
 
-const CLS: Record<string, string> = { B: 'rc-edge', G: 'rc-fill', L: 'rc-shine' };
-
-function pixelSvg(rows: string[], scale = 2) {
-  const w = rows[0].length;
-  const h = rows.length;
-  let rects = '';
+function rects(rows: string[], y0: number) {
+  let out = '';
   rows.forEach((row, yy) =>
     [...row].forEach((c, xx) => {
-      if (CLS[c]) rects += `<rect class="${CLS[c]}" x="${xx}" y="${yy}" width="1" height="1"/>`;
+      if (c !== '.') out += `<rect class="m-${c}" x="${xx}" y="${y0 + yy}" width="1" height="1"/>`;
     }),
   );
-  return `<svg viewBox="0 0 ${w} ${h}" width="${w * scale}" height="${h * scale}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  return out;
 }
 
-const ARROW = pixelSvg(ARROW_PX);
-const HAND = pixelSvg(HAND_PX);
-
-const TRAIL_LEN = 10;
+const MONSTER_SVG = `
+<svg viewBox="0 0 ${W} ${H}" width="${W * SCALE}" height="${H * SCALE}" shape-rendering="crispEdges" aria-hidden="true">
+  ${rects(BODY, 0)}
+  <g class="rm-mouth-closed">${rects(MOUTH_CLOSED, 9)}</g>
+  <g class="rm-mouth-open">${rects(MOUTH_OPEN, 9)}</g>
+  ${rects(BOTTOM, 12)}
+  <g class="rm-legs-a">${rects(LEGS_A, 13)}</g>
+  <g class="rm-legs-b">${rects(LEGS_B, 13)}</g>
+  <rect class="rm-pupil m-B" x="5" y="5" width="2" height="2"/>
+  <g class="rm-lid">${rects(LID, 0)}</g>
+</svg>`;
 
 const TEXT_FIELDS = [
   'textarea',
@@ -78,64 +81,61 @@ const TEXT_FIELDS = [
   'input:not([type])',
 ].join(', ');
 
-export function initRetroCursor() {
+const CLICKABLE = 'a, button, summary, label, select, [role=button], [data-tilt], input';
+
+// Pusat monster relatif ke titik bidik: di bawah dan di belakang arah gerak,
+// seperti hewan peliharaan yang mengejar
+const OFFSET_X = 26;
+const OFFSET_Y = 30;
+
+export function initMonsterCursor() {
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const root = document.createElement('div');
-  root.className = 'retro-cursor';
+  root.className = 'monster-cursor';
   root.setAttribute('aria-hidden', 'true');
+  root.dataset.mode = 'arrow';
   root.innerHTML = `
-    <div class="rc-pointer">
-      <div class="rc-arrow">${ARROW}</div>
-      <div class="rc-hand">${HAND}</div>
-      <div class="rc-caret"></div>
-    </div>`;
+    <div class="rm-aim"><span class="rm-dot"></span><span class="rm-caret"></span></div>
+    <div class="rm-monster"><div class="rm-body">${MONSTER_SVG}</div></div>`;
   document.body.appendChild(root);
-  document.documentElement.classList.add('has-retro-cursor');
+  document.documentElement.classList.add('has-monster-cursor');
 
-  const pointer = root.querySelector<HTMLElement>('.rc-pointer')!;
+  const aim = root.querySelector<HTMLElement>('.rm-aim')!;
+  const monster = root.querySelector<HTMLElement>('.rm-monster')!;
+  const body = root.querySelector<HTMLElement>('.rm-body')!;
+  const pupil = root.querySelector<SVGRectElement>('.rm-pupil')!;
 
-  // Jejak pixel
-  const trail: { el: HTMLElement; x: number; y: number }[] = [];
-  if (!reduced) {
-    for (let i = 0; i < TRAIL_LEN; i++) {
-      const el = document.createElement('span');
-      el.className = 'rc-trail';
-      const k = 1 - i / TRAIL_LEN;
-      el.style.setProperty('--s', `${Math.max(2, Math.round(7 * k))}px`);
-      el.style.setProperty('--o', (0.75 * k).toFixed(2));
-      root.appendChild(el);
-      trail.push({ el, x: -100, y: -100 });
-    }
-  }
-
-  let x = -100, y = -100, px = x, py = y, tilt = 0, visible = false;
+  let x = -100, y = -100; // posisi mouse
+  let mx = x, my = y; // posisi monster
+  let vx = 0, vy = 0; // kecepatan monster (pegas)
+  let face = 1; // 1 = menghadap kanan, -1 = kiri
+  let lastX = x, mouseVx = 0; // kecepatan horizontal mouse (dihaluskan)
+  let visible = false;
   let lastMove = performance.now();
+  let walkClock = 0, walkFrame = 0;
 
   const show = (v: boolean) => {
     visible = v;
     root.classList.toggle('is-visible', v);
   };
 
-  // Dipanggil dari pointermove, pointerover dan pointerdown, supaya kursor langsung
-  // muncul walau mouse belum bergerak sejak halaman dimuat
   const track = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
     x = e.clientX;
     y = e.clientY;
     lastMove = performance.now();
     if (!visible) {
-      px = x; py = y;
-      trail.forEach((t) => { t.x = x; t.y = y; });
+      mx = x - OFFSET_X * face;
+      my = y + OFFSET_Y;
+      lastX = x;
+      vx = vy = 0;
       show(true);
     }
     const t = e.target as Element | null;
-    let mode = 'arrow';
-    if (t?.closest(TEXT_FIELDS)) mode = 'text';
-    else if (t?.closest('a, button, summary, label, select, [role=button], [data-tilt], input')) mode = 'hand';
-    root.dataset.mode = mode;
+    root.dataset.mode = t?.closest(TEXT_FIELDS) ? 'text' : t?.closest(CLICKABLE) ? 'hand' : 'arrow';
   };
   window.addEventListener('pointermove', track, { passive: true });
   window.addEventListener('pointerover', track, { passive: true });
@@ -147,11 +147,14 @@ export function initRetroCursor() {
   });
   window.addEventListener('blur', () => show(false));
 
+  // Klik: monster mengunyah + percikan pixel
+  let chompTimer = 0;
   window.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch') return;
     track(e);
-    root.classList.remove('is-idle');
-    root.classList.add('is-down');
+    root.classList.add('is-down', 'is-chomp');
+    clearTimeout(chompTimer);
+    chompTimer = window.setTimeout(() => root.classList.remove('is-chomp'), 220);
     if (!reduced) burst(e.clientX, e.clientY);
   });
   window.addEventListener('pointerup', () => root.classList.remove('is-down'));
@@ -160,37 +163,82 @@ export function initRetroCursor() {
     const n = 8;
     for (let i = 0; i < n; i++) {
       const p = document.createElement('span');
-      p.className = 'rc-spark';
+      p.className = 'rm-spark';
       const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
       const d = 18 + Math.random() * 16;
       p.style.left = `${cx}px`;
       p.style.top = `${cy}px`;
-      p.style.setProperty('--dx', `${Math.round(Math.cos(a) * d / 3) * 3}px`);
-      p.style.setProperty('--dy', `${Math.round(Math.sin(a) * d / 3) * 3}px`);
+      p.style.setProperty('--dx', `${Math.round((Math.cos(a) * d) / 3) * 3}px`);
+      p.style.setProperty('--dy', `${Math.round((Math.sin(a) * d) / 3) * 3}px`);
       root.appendChild(p);
       p.addEventListener('animationend', () => p.remove());
       setTimeout(() => p.remove(), 1000);
     }
   }
 
-  const loop = () => {
-    // Kemiringan mengikuti kecepatan horizontal, kembali tegak saat diam
-    const vx = x - px;
-    px = x; py = y;
-    const target = reduced ? 0 : Math.max(-18, Math.min(18, vx * 1.2));
-    tilt += (target - tilt) * 0.18;
-    pointer.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+  // Kedipan acak
+  const blink = () => {
+    root.classList.add('is-blink');
+    setTimeout(() => root.classList.remove('is-blink'), 140);
+    setTimeout(blink, 2200 + Math.random() * 3500);
+  };
+  setTimeout(blink, 2500);
 
-    // Jejak: tiap kotak menyusul kotak di depannya, posisinya dibulatkan ke grid 3px
-    let lx = x, ly = y;
-    for (const t of trail) {
-      t.x += (lx - t.x) * 0.45;
-      t.y += (ly - t.y) * 0.45;
-      t.el.style.transform = `translate3d(${Math.round(t.x / 3) * 3}px, ${Math.round(t.y / 3) * 3}px, 0)`;
-      lx = t.x; ly = t.y;
+  let prev = performance.now();
+  const loop = (now: number) => {
+    const dt = Math.min(48, now - prev) / 16.67; // 1 = satu frame 60fps
+    prev = now;
+
+    aim.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+    // Monster mengejar titik bidik dengan pegas teredam (sedikit memantul)
+    // Menghadap arah gerak mouse (dengan ambang supaya tidak bolak-balik)
+    mouseVx += ((x - lastX) / dt - mouseVx) * 0.25;
+    lastX = x;
+    if (mouseVx > 1.5) face = 1;
+    else if (mouseVx < -1.5) face = -1;
+
+    const tx = x - OFFSET_X * face;
+    const ty = y + OFFSET_Y;
+    if (reduced) {
+      mx = tx; my = ty; vx = vy = 0;
+    } else {
+      vx = (vx + (tx - mx) * 0.09 * dt) * Math.pow(0.72, dt);
+      vy = (vy + (ty - my) * 0.09 * dt) * Math.pow(0.72, dt);
+      mx += vx * dt;
+      my += vy * dt;
     }
 
-    root.classList.toggle('is-idle', performance.now() - lastMove > 1200);
+    const speed = Math.hypot(vx, vy);
+    const walking = !reduced && speed > 0.6;
+    if (walking) {
+      walkClock += dt * 16.67;
+      if (walkClock > 110) {
+        walkClock = 0;
+        walkFrame ^= 1;
+      }
+    } else {
+      walkFrame = 0;
+    }
+    root.dataset.legs = walkFrame ? 'b' : 'a';
+    root.classList.toggle('is-walking', walking);
+
+    // Miring sedikit ke arah lari, ditambah lompatan kecil saat berjalan
+    const lean = reduced ? 0 : Math.max(-14, Math.min(14, vx * 1.4));
+    const hop = walking && walkFrame ? -3 : 0;
+    monster.style.transform = `translate3d(${mx.toFixed(1)}px, ${(my + hop).toFixed(1)}px, 0) rotate(${lean.toFixed(1)}deg)`;
+    body.style.setProperty('--face', String(face));
+
+    // Pupil melirik ke titik bidik (dibulatkan ke grid pixel monster)
+    const ex = (x - mx) * face;
+    const ey = y - (my - 3);
+    const len = Math.hypot(ex, ey) || 1;
+    const px = Math.round((ex / len) * 1.2);
+    const py = Math.round((ey / len) * 1.2);
+    pupil.setAttribute('x', String(5 + Math.max(-1, Math.min(1, px))));
+    pupil.setAttribute('y', String(5 + Math.max(-1, Math.min(1, py))));
+
+    root.classList.toggle('is-idle', now - lastMove > 1500);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
