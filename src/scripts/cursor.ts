@@ -68,6 +68,16 @@ const HAND = pixelSvg(HAND_PX);
 
 const TRAIL_LEN = 10;
 
+const TEXT_FIELDS = [
+  'textarea',
+  '[contenteditable=""]',
+  '[contenteditable=true]',
+  ...['text', 'search', 'email', 'url', 'tel', 'password', 'number', 'date', 'datetime-local', 'month', 'week', 'time'].map(
+    (t) => `input[type=${t}]`,
+  ),
+  'input:not([type])',
+].join(', ');
+
 export function initRetroCursor() {
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine) return;
@@ -110,7 +120,7 @@ export function initRetroCursor() {
   };
 
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType === 'touch') return;
     x = e.clientX;
     y = e.clientY;
     lastMove = performance.now();
@@ -121,7 +131,7 @@ export function initRetroCursor() {
     }
     const t = e.target as Element | null;
     let mode = 'arrow';
-    if (t?.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=""], [contenteditable=true]')) mode = 'text';
+    if (t?.closest(TEXT_FIELDS)) mode = 'text';
     else if (t?.closest('a, button, summary, label, select, [role=button], [data-tilt], input')) mode = 'hand';
     root.dataset.mode = mode;
   }, { passive: true });
@@ -134,7 +144,9 @@ export function initRetroCursor() {
   window.addEventListener('blur', () => show(false));
 
   window.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType === 'touch') return;
+    lastMove = performance.now();
+    root.classList.remove('is-idle');
     root.classList.add('is-down');
     if (!reduced) burst(e.clientX, e.clientY);
   });
@@ -153,6 +165,7 @@ export function initRetroCursor() {
       p.style.setProperty('--dy', `${Math.round(Math.sin(a) * d / 3) * 3}px`);
       root.appendChild(p);
       p.addEventListener('animationend', () => p.remove());
+      setTimeout(() => p.remove(), 1000);
     }
   }
 

@@ -237,13 +237,14 @@ html.has-retro-cursor iframe {
   animation: rc-bob 0.6s steps(2) infinite;
 }
 .retro-cursor[data-mode='text'] .rc-caret {
+  opacity: 1;
   animation: rc-blink 0.9s steps(1) infinite;
 }
 .retro-cursor.is-down .rc-arrow,
 .retro-cursor.is-down .rc-hand {
   scale: 0.8;
 }
-.retro-cursor.is-idle[data-mode='arrow'] .rc-arrow {
+.retro-cursor.is-idle:not(.is-down)[data-mode='arrow'] .rc-arrow {
   animation: rc-idle 1.4s steps(2) infinite;
 }
 .rc-trail {
