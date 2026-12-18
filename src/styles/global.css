@@ -158,19 +158,17 @@ html.lenis body {
   color: var(--ai);
 }
 
-/* ---------- Kursor retro hijau (hanya perangkat dengan mouse) ---------- */
-html.has-retro-cursor,
-html.has-retro-cursor * {
+/* ---------- Kursor monster hijau (hanya perangkat dengan mouse/pen) ---------- */
+html.has-monster-cursor,
+html.has-monster-cursor * {
   cursor: none !important;
 }
 /* Di dalam game (iframe) kursor bawaan tetap dipakai */
-html.has-retro-cursor iframe {
+html.has-monster-cursor iframe {
   cursor: auto !important;
 }
-.retro-cursor {
-  --rc-green: #39ff14;
-  --rc-light: #c8ffb0;
-  --rc-edge: #031a05;
+.monster-cursor {
+  --m-green: #39ff14;
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -178,144 +176,153 @@ html.has-retro-cursor iframe {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.retro-cursor.is-visible {
+.monster-cursor.is-visible {
   opacity: 1;
 }
-.rc-pointer {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-.rc-pointer > div {
-  position: absolute;
-  left: 0;
-  top: 0;
-  filter: drop-shadow(0 0 4px rgb(57 255 20 / 0.7)) drop-shadow(0 0 10px rgb(57 255 20 / 0.35));
-  transition:
-    opacity 0.12s steps(2),
-    scale 0.15s steps(3);
-}
-.rc-pointer svg {
+.monster-cursor svg {
   display: block;
-  image-rendering: pixelated;
 }
-.rc-edge {
-  fill: var(--rc-edge);
-}
-.rc-fill {
-  fill: var(--rc-green);
-}
-.rc-shine {
-  fill: var(--rc-light);
-}
-.rc-arrow {
-  transform-origin: 0 0;
-  animation: rc-flicker 3.2s steps(1) infinite;
-}
-.rc-hand {
-  margin-left: -11px;
-  opacity: 0;
-  transform-origin: 11px 0;
-}
-.rc-caret {
-  width: 10px;
-  height: 22px;
-  margin: -11px 0 0 -5px;
-  background: var(--rc-green);
-  box-shadow: 0 0 0 2px var(--rc-edge);
-  opacity: 0;
-}
-.retro-cursor[data-mode='hand'] .rc-arrow,
-.retro-cursor[data-mode='text'] .rc-arrow {
-  opacity: 0;
-  animation: none;
-}
-.retro-cursor[data-mode='hand'] .rc-hand {
-  opacity: 1;
-  animation: rc-bob 0.6s steps(2) infinite;
-}
-.retro-cursor[data-mode='text'] .rc-caret {
-  opacity: 1;
-  animation: rc-blink 0.9s steps(1) infinite;
-}
-.retro-cursor.is-down .rc-arrow,
-.retro-cursor.is-down .rc-hand {
-  scale: 0.8;
-}
-.retro-cursor.is-idle:not(.is-down)[data-mode='arrow'] .rc-arrow {
-  animation: rc-idle 1.4s steps(2) infinite;
-}
-.rc-trail {
+.m-B { fill: #031a05; }
+.m-G { fill: var(--m-green); }
+.m-D { fill: #1fa80c; }
+.m-L { fill: #c8ffb0; }
+.m-W { fill: #f4fff0; }
+.m-M { fill: #0a2a0c; }
+.m-R { fill: #ff4f7a; }
+
+/* Titik bidik: tepat di posisi mouse */
+.rm-aim {
   position: absolute;
   left: 0;
   top: 0;
-  width: var(--s);
-  height: var(--s);
-  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
-  background: var(--rc-green);
-  opacity: var(--o);
-  box-shadow: 0 0 6px rgb(57 255 20 / 0.6);
   will-change: transform;
 }
-.retro-cursor.is-idle .rc-trail {
-  opacity: 0;
-  transition: opacity 0.4s;
+.rm-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--m-green);
+  box-shadow:
+    0 0 0 2px #031a05,
+    0 0 8px 2px rgb(57 255 20 / 0.6);
+  transition: scale 0.12s steps(2);
 }
-.rc-spark {
+.monster-cursor[data-mode='hand'] .rm-dot {
+  scale: 1.6;
+  animation: rm-pulse 0.5s steps(2) infinite;
+}
+.monster-cursor.is-down .rm-dot {
+  scale: 0.7;
+}
+.rm-caret {
+  position: absolute;
+  width: 4px;
+  height: 22px;
+  margin: -11px 0 0 -2px;
+  background: var(--m-green);
+  box-shadow: 0 0 0 2px #031a05;
+  opacity: 0;
+}
+.monster-cursor[data-mode='text'] .rm-dot {
+  opacity: 0;
+}
+.monster-cursor[data-mode='text'] .rm-caret {
+  opacity: 1;
+  animation: rm-blink 0.9s steps(1) infinite;
+}
+
+/* Monster: pusatnya ada di koordinat yang diberi JS */
+.rm-monster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.rm-body {
+  margin: -22px 0 0 -21px;
+  transform: scaleX(var(--face, 1));
+  filter: drop-shadow(0 0 5px rgb(57 255 20 / 0.55));
+  transition: transform 0.12s steps(2);
+}
+.rm-body svg {
+  transform-origin: 50% 100%;
+}
+.monster-cursor.is-idle .rm-body svg {
+  animation: rm-breathe 1.6s steps(2) infinite;
+}
+.monster-cursor.is-chomp .rm-body svg {
+  scale: 1.12 0.88;
+}
+
+.rm-mouth-open,
+.rm-legs-b,
+.rm-lid {
+  display: none;
+}
+.monster-cursor[data-mode='hand'] .rm-mouth-open,
+.monster-cursor.is-chomp .rm-mouth-open {
+  display: inline;
+}
+.monster-cursor[data-mode='hand'] .rm-mouth-closed,
+.monster-cursor.is-chomp .rm-mouth-closed {
+  display: none;
+}
+/* Mulut menganga lapar di atas tautan: lidah bergoyang */
+.monster-cursor[data-mode='hand']:not(.is-chomp) .rm-mouth-open {
+  animation: rm-hungry 0.4s steps(1) infinite;
+}
+.monster-cursor[data-legs='b'] .rm-legs-a {
+  display: none;
+}
+.monster-cursor[data-legs='b'] .rm-legs-b {
+  display: inline;
+}
+.monster-cursor.is-blink .rm-lid {
+  display: inline;
+}
+.monster-cursor.is-blink .rm-pupil {
+  display: none;
+}
+
+.rm-spark {
   position: absolute;
   width: 4px;
   height: 4px;
   margin: -2px 0 0 -2px;
-  background: var(--rc-green);
-  box-shadow: 0 0 6px var(--rc-green);
-  animation: rc-spark 0.45s steps(5) forwards;
+  background: var(--m-green);
+  box-shadow: 0 0 6px var(--m-green);
+  animation: rm-spark 0.45s steps(5) forwards;
 }
-@keyframes rc-spark {
+@keyframes rm-spark {
   to {
     transform: translate(var(--dx), var(--dy));
     opacity: 0;
   }
 }
-@keyframes rc-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
+@keyframes rm-blink {
   50% {
     opacity: 0;
   }
 }
-@keyframes rc-bob {
+@keyframes rm-pulse {
   50% {
-    translate: 0 -2px;
+    scale: 1.3;
   }
 }
-@keyframes rc-idle {
+@keyframes rm-breathe {
   50% {
-    translate: 0 -3px;
-    scale: 1.08;
+    scale: 1.05 0.95;
   }
 }
-/* Kedip ala layar CRT sesekali */
-@keyframes rc-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  92% {
-    opacity: 0.55;
-  }
-  94% {
-    opacity: 1;
-  }
-  96% {
-    opacity: 0.7;
+@keyframes rm-hungry {
+  50% {
+    translate: 0 -0.5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rc-pointer > div {
+  .monster-cursor *,
+  .monster-cursor svg {
     animation: none !important;
   }
 }
