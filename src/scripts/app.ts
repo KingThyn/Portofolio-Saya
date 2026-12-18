@@ -1,5 +1,6 @@
 import { initMotion, scrollToHash } from './motion';
 import { initPalette } from './palette';
+import { initRetroCursor } from './cursor';
 
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -74,28 +75,8 @@ if (sections.length) {
   sections.forEach((s) => io.observe(s));
 }
 
-/* ---------- Kursor kustom ---------- */
-if (finePointer) {
-  const ring = document.querySelector<HTMLElement>('.cursor-ring');
-  if (ring) {
-    let x = 0, y = 0, rx = 0, ry = 0;
-    window.addEventListener('pointermove', (e) => {
-      x = e.clientX;
-      y = e.clientY;
-      ring.classList.add('is-active');
-      const t = e.target as HTMLElement;
-      ring.classList.toggle('is-hover', !!t.closest('a, button, [data-tilt], input, textarea'));
-    });
-    document.addEventListener('pointerleave', () => ring.classList.remove('is-active'));
-    const loop = () => {
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-  }
-}
+/* ---------- Kursor retro hijau ---------- */
+initRetroCursor();
 
 /* ---------- Kartu miring (tilt) mengikuti mouse ---------- */
 if (finePointer) {
