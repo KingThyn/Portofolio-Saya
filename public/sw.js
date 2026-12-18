@@ -1,6 +1,6 @@
 // Service worker sederhana: halaman selalu ambil versi terbaru dari internet dulu
 // (cadangan offline dari cache), aset statis disajikan dari cache.
-const CACHE = 'lutfi-portfolio-v1';
+const CACHE = 'lutfi-portfolio-v2';
 const SCOPE = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (event) => {
@@ -19,6 +19,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // File game Godot (wasm ~30 MB) tidak di-cache di sini supaya update game langsung terpakai.
+  if (url.pathname.startsWith(SCOPE + 'games/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

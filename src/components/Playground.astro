@@ -1,61 +1,84 @@
 ---
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
+
+// Hasil export Web dari Godot ada di public/games/ravenmoor/
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const gameSrc = `${base}/games/ravenmoor/index.html`;
+const cover = `${base}/games/ravenmoor/cover.jpg`;
 ---
 
 <section id="main" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
   <SectionHead
     label="04 / Playground"
-    title="Mainkan sebentar."
-    text="Bug Catcher: mini game buatan sendiri dengan HTML Canvas. Tangkap data, hindari bug, dan kejar rekor."
+    title="Jelajahi Ravenmoor."
+    text="RPG 2D top-down ala Ultima buatan sendiri dengan Godot 4 dan GDScript. Jalan-jalan di kota, masuk ke rumah warga, dan ajak NPC bicara."
   />
 
-  <div data-reveal data-game class="card overflow-hidden">
+  <div data-reveal data-godot class="card overflow-hidden">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-sm">
-      <div class="flex items-center gap-5">
-        <span>Skor <strong data-game-score class="text-ai">0</strong></span>
-        <span class="text-muted">Rekor <strong data-game-best class="text-text">0</strong></span>
-        <span data-game-lives class="text-game" aria-label="Nyawa">♥♥♥</span>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <strong class="text-ai">Ravenmoor</strong>
+        <span class="text-muted">WASD / panah: jalan</span>
+        <span class="text-muted">E / Spasi: bicara</span>
       </div>
       <button
         type="button"
-        data-game-pause
+        data-godot-fullscreen
         disabled
         class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors hover:text-text disabled:opacity-40"
       >
-        <Icon name="pause" size={14} /> Jeda
+        <Icon name="grid" size={14} /> Layar penuh
       </button>
     </div>
 
-    <div class="relative h-[62svh] max-h-[520px] min-h-[340px]">
-      <canvas
-        tabindex="0"
-        class="block size-full touch-none outline-none select-none"
-        aria-label="Area game Bug Catcher. Gunakan panah kiri dan kanan atau geser jari."></canvas>
-
-      <div data-game-overlay class="absolute inset-0 grid place-items-center bg-bg/70 p-6 text-center backdrop-blur-sm">
-        <div class="max-w-sm">
-          <h3 data-game-title class="text-2xl font-bold">Bug Catcher</h3>
-          <p data-game-text class="mt-2 text-sm text-muted">
-            Geser jari atau mouse di area ini (atau tekan ← →). Tangkap data biru, hindari bug merah muda. Kotak hijau
-            memperlambat waktu.
+    <div data-godot-frame class="relative aspect-video w-full bg-black">
+      <div
+        data-godot-overlay
+        class="absolute inset-0 grid place-items-center bg-cover bg-center p-6 text-center"
+        style={`background-image: url('${cover}')`}
+      >
+        <div class="max-w-sm rounded-2xl bg-bg/80 p-6 backdrop-blur-sm">
+          <h3 class="text-2xl font-bold">Ravenmoor</h3>
+          <p class="mt-2 text-sm text-muted">
+            Dibuat dengan Godot 4. Game dimuat saat tombol ditekan (sekitar 10 MB). Butuh keyboard, paling nyaman di
+            desktop.
           </p>
-          <button type="button" data-game-start class="btn btn-primary mt-6">
+          <button type="button" data-godot-start class="btn btn-primary mt-6">
             <Icon name="play" size={16} /> Mulai main
           </button>
-          <ul class="mt-6 flex justify-center gap-4 font-mono text-xs text-muted">
-            <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-ai"></span> +1</li>
-            <li class="flex items-center gap-1.5"><span class="size-2.5 rotate-45 bg-web"></span> +5 &amp; lambat</li>
-            <li class="flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-game"></span> −1 nyawa</li>
-          </ul>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<script>
-  import { mountGame } from '../scripts/game';
-  const root = document.querySelector<HTMLElement>('[data-game]');
-  if (root) mountGame(root);
+<script define:vars={{ gameSrc }}>
+  const root = document.querySelector('[data-godot]');
+  if (root) {
+    const frame = root.querySelector('[data-godot-frame]');
+    const overlay = root.querySelector('[data-godot-overlay]');
+    const startBtn = root.querySelector('[data-godot-start]');
+    const fullBtn = root.querySelector('[data-godot-fullscreen]');
+    let iframe = null;
+
+    startBtn.addEventListener('click', () => {
+      if (iframe) return;
+      iframe = document.createElement('iframe');
+      iframe.src = gameSrc;
+      iframe.title = 'Game Ravenmoor (Godot)';
+      iframe.className = 'absolute inset-0 size-full border-0';
+      iframe.allow = 'fullscreen; autoplay; gamepad';
+      iframe.addEventListener('load', () => iframe.focus());
+      frame.appendChild(iframe);
+      overlay.remove();
+      fullBtn.disabled = false;
+    });
+
+    fullBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else frame.requestFullscreen?.();
+      iframe?.focus();
+    });
+  }
 </script>
