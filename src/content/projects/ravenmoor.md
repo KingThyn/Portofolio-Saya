@@ -18,6 +18,7 @@ Saat ini baru kota awalnya yang selesai.
 - Kota 50×36 petak: penginapan, toko, pandai besi, kuil, rumah warga, ladang, dan sungai.
 - Atap tiap bangunan memudar saat pemain masuk, jadi isi rumah langsung terlihat.
 - 12 NPC yang berkeliling dan bisa diajak bicara, termasuk dari seberang konter toko.
+- Bisa dimainkan dengan keyboard atau D-pad sentuh di HP.
 - Peta ditulis sebagai teks ASCII, dan atap serta lantai bangunan dikenali otomatis.
 - Semua sprite dan tile pixel art dibuat lewat skrip GDScript.
 
