@@ -158,34 +158,165 @@ html.lenis body {
   color: var(--ai);
 }
 
-/* Kursor kustom hanya di perangkat dengan mouse */
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid var(--ai);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0;
-  transition:
-    width 0.25s,
-    height 0.25s,
-    margin 0.25s,
-    opacity 0.3s,
-    background 0.25s;
+/* ---------- Kursor retro hijau (hanya perangkat dengan mouse) ---------- */
+html.has-retro-cursor,
+html.has-retro-cursor * {
+  cursor: none !important;
 }
-.cursor-ring.is-active {
+/* Di dalam game (iframe) kursor bawaan tetap dipakai */
+html.has-retro-cursor iframe {
+  cursor: auto !important;
+}
+.retro-cursor {
+  --rc-green: #39ff14;
+  --rc-light: #c8ffb0;
+  --rc-edge: #031a05;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.retro-cursor.is-visible {
   opacity: 1;
 }
-.cursor-ring.is-hover {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  background: var(--glow);
+.rc-pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.rc-pointer > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 0 4px rgb(57 255 20 / 0.7)) drop-shadow(0 0 10px rgb(57 255 20 / 0.35));
+  transition:
+    opacity 0.12s steps(2),
+    scale 0.15s steps(3);
+}
+.rc-pointer svg {
+  display: block;
+  image-rendering: pixelated;
+}
+.rc-edge {
+  fill: var(--rc-edge);
+}
+.rc-fill {
+  fill: var(--rc-green);
+}
+.rc-shine {
+  fill: var(--rc-light);
+}
+.rc-arrow {
+  transform-origin: 0 0;
+  animation: rc-flicker 3.2s steps(1) infinite;
+}
+.rc-hand {
+  margin-left: -11px;
+  opacity: 0;
+  transform-origin: 11px 0;
+}
+.rc-caret {
+  width: 10px;
+  height: 22px;
+  margin: -11px 0 0 -5px;
+  background: var(--rc-green);
+  box-shadow: 0 0 0 2px var(--rc-edge);
+  opacity: 0;
+}
+.retro-cursor[data-mode='hand'] .rc-arrow,
+.retro-cursor[data-mode='text'] .rc-arrow {
+  opacity: 0;
+  animation: none;
+}
+.retro-cursor[data-mode='hand'] .rc-hand {
+  opacity: 1;
+  animation: rc-bob 0.6s steps(2) infinite;
+}
+.retro-cursor[data-mode='text'] .rc-caret {
+  animation: rc-blink 0.9s steps(1) infinite;
+}
+.retro-cursor.is-down .rc-arrow,
+.retro-cursor.is-down .rc-hand {
+  scale: 0.8;
+}
+.retro-cursor.is-idle[data-mode='arrow'] .rc-arrow {
+  animation: rc-idle 1.4s steps(2) infinite;
+}
+.rc-trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background: var(--rc-green);
+  opacity: var(--o);
+  box-shadow: 0 0 6px rgb(57 255 20 / 0.6);
+  will-change: transform;
+}
+.retro-cursor.is-idle .rc-trail {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.rc-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--rc-green);
+  box-shadow: 0 0 6px var(--rc-green);
+  animation: rc-spark 0.45s steps(5) forwards;
+}
+@keyframes rc-spark {
+  to {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+@keyframes rc-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes rc-bob {
+  50% {
+    translate: 0 -2px;
+  }
+}
+@keyframes rc-idle {
+  50% {
+    translate: 0 -3px;
+    scale: 1.08;
+  }
+}
+/* Kedip ala layar CRT sesekali */
+@keyframes rc-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.55;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-pointer > div {
+    animation: none !important;
+  }
 }
 
 /* Ruang untuk navigasi bawah di HP, termasuk area aman (notch/home bar) */
