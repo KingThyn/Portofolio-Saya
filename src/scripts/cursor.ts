@@ -119,7 +119,9 @@ export function initRetroCursor() {
     root.classList.toggle('is-visible', v);
   };
 
-  window.addEventListener('pointermove', (e) => {
+  // Dipanggil dari pointermove, pointerover dan pointerdown, supaya kursor langsung
+  // muncul walau mouse belum bergerak sejak halaman dimuat
+  const track = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
     x = e.clientX;
     y = e.clientY;
@@ -134,7 +136,9 @@ export function initRetroCursor() {
     if (t?.closest(TEXT_FIELDS)) mode = 'text';
     else if (t?.closest('a, button, summary, label, select, [role=button], [data-tilt], input')) mode = 'hand';
     root.dataset.mode = mode;
-  }, { passive: true });
+  };
+  window.addEventListener('pointermove', track, { passive: true });
+  window.addEventListener('pointerover', track, { passive: true });
 
   // Sembunyikan saat mouse keluar jendela atau masuk iframe (mis. game Godot)
   document.addEventListener('mouseout', (e) => {
@@ -145,7 +149,7 @@ export function initRetroCursor() {
 
   window.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch') return;
-    lastMove = performance.now();
+    track(e);
     root.classList.remove('is-idle');
     root.classList.add('is-down');
     if (!reduced) burst(e.clientX, e.clientY);
