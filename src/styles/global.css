@@ -10,10 +10,10 @@
   --line: rgb(255 255 255 / 0.08);
   --text: #e9ebf3;
   --muted: #8d92a8;
-  --ai: #4cf0d0;
-  --game: #ff5fa8;
-  --web: #b4f05a;
-  --glow: rgb(76 240 208 / 0.18);
+  --ai: #3d8bff;
+  --game: #ffffff;
+  --web: #7fd0ff;
+  --glow: rgb(61 139 255 / 0.18);
   color-scheme: dark;
 }
 [data-theme='light'] {
@@ -23,10 +23,10 @@
   --line: rgb(10 12 20 / 0.1);
   --text: #12131a;
   --muted: #565b6c;
-  --ai: #0b8f7c;
-  --game: #d0256f;
-  --web: #4d7c0f;
-  --glow: rgb(11 143 124 / 0.14);
+  --ai: #1d5fd1;
+  --game: #8a91a3;
+  --web: #0a7bbf;
+  --glow: rgb(29 95 209 / 0.14);
   color-scheme: light;
 }
 
