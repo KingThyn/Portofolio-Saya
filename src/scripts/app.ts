@@ -4,23 +4,80 @@ import { initPalette } from './palette';
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* ---------- Tema ---------- */
+function syncSwitches(theme: 'light' | 'dark') {
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+    b.setAttribute('aria-checked', String(theme === 'dark'));
+  });
+}
 function setTheme(theme: 'light' | 'dark') {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('theme', theme);
   const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
   if (meta) meta.content = theme === 'light' ? '#f5f5f0' : '#07080d';
+  syncSwitches(theme);
   document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
 }
-export function toggleTheme() {
-  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-  if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    doc.startViewTransition(() => setTheme(next));
-  } else {
-    setTheme(next);
+
+/* Percikan kecil: bintang saat ke gelap, sinar matahari saat ke terang */
+function burst(x: number, y: number, toLight: boolean) {
+  const colors = toLight ? ['#ffd447', '#ffb300', '#fff3b0'] : ['#ffffff', '#7fd0ff', '#3d8bff'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'ts-spark';
+    const a = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+    const r = 28 + Math.random() * 30;
+    s.style.left = `${x - 3}px`;
+    s.style.top = `${y - 3}px`;
+    s.style.setProperty('--dx', `${Math.cos(a) * r}px`);
+    s.style.setProperty('--dy', `${Math.sin(a) * r}px`);
+    s.style.setProperty('--c', colors[i % colors.length]);
+    document.body.append(s);
+    s.addEventListener('animationend', () => s.remove());
   }
 }
-document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', toggleTheme));
+
+export function toggleTheme(origin?: { x: number; y: number }) {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+  };
+  const x = origin?.x ?? innerWidth / 2;
+  const y = origin?.y ?? innerHeight / 2;
+  if (!reduced) burst(x, y, next === 'light');
+
+  if (!doc.startViewTransition || reduced) {
+    setTheme(next);
+    return;
+  }
+  const t = doc.startViewTransition(() => setTheme(next));
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  t.ready
+    .then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    })
+    .catch(() => {});
+}
+syncSwitches(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) =>
+  b.addEventListener('click', (e) => {
+    const knob = b.querySelector('.ts-knob') ?? b;
+    const box = knob.getBoundingClientRect();
+    const fromPointer = e.detail > 0 && (e.clientX || e.clientY);
+    toggleTheme(fromPointer ? { x: e.clientX, y: e.clientY } : { x: box.left + box.width / 2, y: box.top + box.height / 2 });
+  }),
+);
+/* Shortcut keyboard: tekan "T" untuk ganti tema */
+document.addEventListener('keydown', (e) => {
+  const el = e.target as HTMLElement;
+  if (e.key.toLowerCase() !== 't' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (el.closest('input, textarea, select, [contenteditable=true]')) return;
+  if (document.querySelector('[data-palette][open], dialog[open]')) return;
+  toggleTheme();
+});
 
 /* ---------- Notifikasi kecil ---------- */
 export function toast(message: string) {
