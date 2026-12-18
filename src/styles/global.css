@@ -10,23 +10,25 @@
   --line: rgb(255 255 255 / 0.08);
   --text: #e9ebf3;
   --muted: #8d92a8;
-  --ai: #4cf0d0;
-  --game: #ff5fa8;
-  --web: #b4f05a;
-  --glow: rgb(76 240 208 / 0.18);
+  --ai: #5b9cff;
+  --game: #a98bff;
+  --web: #ffc857;
+  --on-ai: #06122a;
+  --glow: rgb(91 156 255 / 0.2);
   color-scheme: dark;
 }
 [data-theme='light'] {
-  --bg: #f5f5f0;
+  --bg: #f6f8fc;
   --surface: #ffffff;
-  --surface-2: #eceee8;
-  --line: rgb(10 12 20 / 0.1);
+  --surface-2: #e8eef8;
+  --line: rgb(12 30 70 / 0.1);
   --text: #12131a;
   --muted: #565b6c;
-  --ai: #0b8f7c;
-  --game: #d0256f;
-  --web: #4d7c0f;
-  --glow: rgb(11 143 124 / 0.14);
+  --ai: #1d5fd6;
+  --game: #6b46d6;
+  --web: #b7791f;
+  --on-ai: #ffffff;
+  --glow: rgb(29 95 214 / 0.16);
   color-scheme: light;
 }
 
@@ -40,6 +42,7 @@
   --color-ai: var(--ai);
   --color-game: var(--game);
   --color-web: var(--web);
+  --color-on-ai: var(--on-ai);
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
@@ -129,7 +132,7 @@ html.lenis body {
 }
 .btn-primary {
   background: var(--ai);
-  color: #04110e;
+  color: var(--on-ai);
   box-shadow: 0 0 0 0 var(--glow);
 }
 .btn-primary:hover {

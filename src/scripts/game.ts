@@ -19,7 +19,7 @@ export function mountGame(root: HTMLElement) {
   const livesEl = root.querySelector<HTMLElement>('[data-game-lives]')!;
 
   let W = 0, H = 0, dpr = 1;
-  let colors = { ai: '#4cf0d0', game: '#ff5fa8', web: '#b4f05a', text: '#e9ebf3', muted: '#8d92a8' };
+  let colors = { ai: '#5b9cff', game: '#a98bff', web: '#ffc857', text: '#e9ebf3', muted: '#8d92a8' };
   const readColors = () => {
     const cs = getComputedStyle(document.documentElement);
     const v = (n: string) => cs.getPropertyValue(n).trim();

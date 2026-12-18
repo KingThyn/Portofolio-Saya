@@ -28,7 +28,7 @@ const count = (id: string) => (id === 'all' ? projects.length : projects.filter(
           role="tab"
           aria-selected={i === 0 ? 'true' : 'false'}
           data-filter={f.id}
-          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-text aria-selected:border-ai aria-selected:bg-ai aria-selected:text-black"
+          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-text aria-selected:border-ai aria-selected:bg-ai aria-selected:text-on-ai"
         >
           {f.label} <span class="ml-1 font-mono text-xs opacity-70">{count(f.id)}</span>
         </button>
