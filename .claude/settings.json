@@ -1,0 +1,24 @@
+{
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": { "source": "github", "repo": "JuliusBrussee/caveman" }
+    }
+  },
+  "enabledPlugins": {
+    "caveman@caveman": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "export PATH=\"$HOME/.local/bin:$PATH\"; command -v rtk >/dev/null 2>&1 || curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh; command -v rtk >/dev/null 2>&1 && rtk init -g --agent claude; true",
+            "timeout": 120,
+            "statusMessage": "Menyiapkan RTK..."
+          }
+        ]
+      }
+    ]
+  }
+}
