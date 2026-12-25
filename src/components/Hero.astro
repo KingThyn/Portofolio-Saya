@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
 
-<section id="beranda" class="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
+<section id="beranda" class="relative flex min-h-[100svh] items-end overflow-hidden pt-24 pb-28 md:items-center md:pb-16">
   <div class="bg-grid pointer-events-none absolute inset-0 opacity-60"></div>
   <div
     class="pointer-events-none absolute -right-32 top-1/4 size-[36rem] rounded-full opacity-30 blur-3xl"
@@ -16,15 +16,15 @@ import { site } from '../data/site';
   >
   </div>
 
-  <!-- Kanvas 3D (dimuat belakangan, mati otomatis di perangkat lemah) -->
+  <!-- Lubang hitam (malam) / titik di atas tangan (siang) (dimuat belakangan, mati otomatis di perangkat lemah) -->
   <div
     data-hero3d
-    class="absolute inset-0 opacity-0 transition-opacity duration-1000 md:left-[40%] md:[&.opacity-45]:opacity-100"
+    class="absolute inset-0 opacity-0 transition-opacity duration-1000 [mask-image:linear-gradient(#000_82%,transparent)]"
     aria-hidden="true"
   >
   </div>
 
-  <div class="relative mx-auto w-full max-w-6xl px-5">
+  <div data-hero-text class="relative mx-auto w-full max-w-6xl px-5">
     <p data-hero-fade class="chip mb-6 w-fit">
       <span class="relative flex size-2">
         <span class="absolute inline-flex size-full animate-ping rounded-full bg-ai opacity-70"></span>
@@ -114,8 +114,8 @@ import { site } from '../data/site';
     (nav.deviceMemory ?? 4) >= 2;
   if (host && capable) {
     const start = () =>
-      import('../scripts/hero3d').then(({ mountHero3D }) => {
-        if (mountHero3D(host)) host.classList.replace('opacity-0', 'opacity-45');
+      import('../scripts/hero3d').then(async ({ mountHero3D }) => {
+        if (await mountHero3D(host)) host.classList.replace('opacity-0', 'opacity-100');
       });
     if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
     else setTimeout(start, 600);
