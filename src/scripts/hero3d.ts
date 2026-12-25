@@ -3,17 +3,16 @@ import {
   OneFactor, OneMinusSrcAlphaFactor, Euler, PerspectiveCamera, PlaneGeometry, Points, RepeatWrapping,
   RGBAFormat, Scene, ShaderMaterial, Vector2, WebGLRenderer,
 } from 'three';
-import figureUrl from '../assets/hero/gojo.bin?url';
 
-/* ---------- Hero: lubang hitam <-> titik di atas tangan ----------
- * Mode malam: lubang hitam dengan cincin ungu. Cahayanya benar-benar dibelokkan per piksel di shader,
- *   jadi sisi belakang piringan terlihat melengkung di atas bayangannya.
- * Mode siang: lubang hitam menciut menjadi titik kecil, lalu partikelnya menyusun sosok di gojo.bin.
+/* ---------- Hero: lubang hitam ----------
+ * Cahayanya benar-benar dibelokkan per piksel di shader, jadi sisi belakang piringan terlihat
+ * melengkung di atas bayangannya. Mode malam bercincin ungu, mode siang bercincin biru;
+ * saat tema diganti lubang hitam menciut ke satu titik lalu mekar lagi dengan warna baru.
  * Satuan dunia: tinggi kanvas = 2 (dari -1 sampai 1). Satuan lubang hitam: radius horizon = 1.
  */
 
-const FIGURE_DOT = { x: 425 / 1016 - 0.5, y: 0.5 - 615 / 1016 }; // letak titik pada gambar sosok
-const TRANSITION = 2.4; // detik
+const TRANSITION = 1.8; // detik
+const REACH = 11; // setengah lebar bidang gambar
 
 const HOLE_VERT = /* glsl */ `
 varying vec2 vP;
@@ -58,10 +57,10 @@ vec4 disk(vec3 hit, vec3 dir) {
   float dens = mix(line, 1.0, exp(-x * 7.0) * 0.8);
   dens *= smoothstep(0.0, 0.03, x) * pow(1.0 - x, 1.35);
 
-  vec3 hot = mix(vec3(1.0, 0.93, 1.0), vec3(1.0), uDay);
-  vec3 c1 = mix(vec3(1.0, 0.49, 0.89), vec3(0.28, 0.80, 0.89), uDay);
+  vec3 hot = mix(vec3(1.0, 0.93, 1.0), vec3(0.62, 0.93, 1.0), uDay);
+  vec3 c1 = mix(vec3(1.0, 0.49, 0.89), vec3(0.10, 0.68, 0.93), uDay);
   vec3 c2 = mix(vec3(0.78, 0.14, 0.69), vec3(0.01, 0.47, 0.71), uDay);
-  vec3 c3 = mix(vec3(0.38, 0.19, 0.78), vec3(0.01, 0.02, 0.37), uDay);
+  vec3 c3 = mix(vec3(0.38, 0.19, 0.78), vec3(0.03, 0.13, 0.55), uDay);
   float t = x + (0.5 - n) * 0.55;
   vec3 col = mix(hot, c1, smoothstep(-0.05, 0.16, t));
   col = mix(col, c2, smoothstep(0.14, 0.42, t));
@@ -72,7 +71,7 @@ vec4 disk(vec3 hit, vec3 dir) {
   // Sisi yang bergerak ke arah kita lebih terang (efek Doppler)
   vec3 vel = normalize(vec3(hit.z, 0.0, -hit.x));
   float beam = 1.0 + 0.2 * dot(vel, -dir);
-  float gain = (0.95 + 1.5 * exp(-x * 5.0)) * beam * beam * (1.0 + 0.6 * uHover);
+  float gain = mix(0.95 + 1.5 * exp(-x * 5.0), 1.0 + 0.12 * exp(-x * 5.0), uDay) * beam * beam * (1.0 + mix(0.6, 0.25, uDay) * uHover);
   return vec4(col * gain, clamp(dens * 1.15, 0.0, 1.0));
 }
 
@@ -115,27 +114,24 @@ void main() {
   halo *= (1.0 + uHover * 0.9 + 0.12 * sin(uTime * 1.3)) * smoothstep(uReach, uReach * 0.55, b);
   col += vec3(0.62, 0.16, 0.78) * halo * night * (1.0 - alpha);
 
-  float rays = pow(abs(cos(ang * 4.0 + 0.35)), 70.0) * exp(-b / 17.0) * 1.3
-             + pow(abs(cos(ang * 11.0 + uTime * 0.12)), 24.0) * exp(-b / 8.0) * 0.7;
-  float flare = (exp(-b / 5.0) * 1.1 + rays) * (0.75 + 0.5 * uHover + 0.08 * sin(uTime * 2.0));
-  flare = clamp(flare, 0.0, 1.0) * smoothstep(uReach, uReach * 0.6, b) * uDay * (1.0 - alpha);
-  col += mix(vec3(0.28, 0.80, 0.89), vec3(0.01, 0.47, 0.71), exp(-b / 7.0)) * flare;
-  alpha += flare;
+  float tint = clamp(halo * 1.15, 0.0, 0.85) * uDay * (1.0 - alpha);
+  col += vec3(0.16, 0.66, 0.90) * tint;
+  alpha += tint;
 
   gl_FragColor = vec4(min(col, vec3(1.0)), alpha);
 }`;
 
 const DUST_VERT = /* glsl */ `
 attribute vec4 seed;
-uniform float uSpin, uHover, uDay, uTime, uScale, uFigure, uPx;
-uniform vec2 uCenter, uFigureAt, uDot, uPointer, uTilt;
+uniform float uSpin, uHover, uDay, uTime, uScale, uPx;
+uniform vec2 uCenter;
 uniform mat3 uOrient;
 varying vec3 vColor;
 varying float vAlpha;
 
 void main() {
   float turn = 6.2831853;
-  // --- Malam: debu yang mengorbit, sebagian lagi bintang di sekeliling
+  // Debu yang mengorbit, sebagian lagi bintang di sekeliling
   float star = step(0.72, seed.x);
   float r = mix(3.4 + 11.0 * pow(seed.y, 1.5), 8.0 + 16.0 * seed.y, star);
   r *= 1.0 - 0.16 * uHover * (1.0 - star);
@@ -146,36 +142,18 @@ void main() {
   float b = length(o.xy);
   float bend = 0.5 * (b + sqrt(b * b + 4.0 * 1.7 * clamp(-o.z, 0.0, 5.0)));
   o.xy *= bend / max(b, 0.001);
-  vec3 night = vec3(uCenter, 0.0) + o * uScale;
-
-  // --- Siang: titik-titik yang menyusun sosok
-  vec2 q = vec2(position.x - 0.5, 0.5 - position.y);
-  float depth = (-0.105 - q.y) * 0.5 + (seed.w - 0.5) * 0.05; // 0 di titik, tangan maju, rambut mundur
-  vec2 fig = uFigureAt + q * uFigure + uTilt * depth * 0.55;
-  fig += 0.0022 * vec2(sin(uTime * 1.1 + seed.z * turn), cos(uTime * 0.9 + seed.x * turn));
-  // "Infinity": titik tidak pernah bisa menyentuh kursor
-  vec2 away = fig - uPointer;
-  float d = length(away);
-  fig += away / max(d, 0.001) * 0.13 * exp(-d * d / 0.018);
-
-  float k = smoothstep(0.0, 1.0, clamp((uDay - 0.3 - seed.w * 0.25) / 0.45, 0.0, 1.0));
-  vec2 pos = mix(night.xy, fig, k) - uDot;
-  float sw = sin(k * 3.14159) * 0.9;
-  pos = mat2(cos(sw), sin(sw), -sin(sw), cos(sw)) * pos + uDot;
-  float z = mix(night.z, 0.0, k);
+  vec3 pos = vec3(uCenter, 0.0) + o * uScale;
 
   float twinkle = 0.65 + 0.35 * sin(uTime * (1.0 + seed.y * 2.0) + seed.z * 40.0);
   vec3 dark = mix(vec3(0.62, 0.33, 0.95), vec3(1.0, 0.49, 0.89), seed.w);
   dark = mix(dark, vec3(1.0, 0.95, 1.0), step(0.86, seed.z));
-  float toDot = length(q * uFigure + uFigureAt - uDot) / uFigure;
-  vec3 ink = mix(vec3(0.012, 0.016, 0.37), vec3(0.01, 0.40, 0.66), smoothstep(0.35, 1.0, seed.z + (q.y - 0.1) * 0.7));
-  ink = mix(vec3(0.02, 0.60, 0.80), ink, smoothstep(0.03, 0.2, toDot + seed.x * 0.06));
-  vColor = mix(dark, ink, k);
-  float aNight = mix(0.75 * smoothstep(15.0, 6.0, r), 0.8 * step(0.80, seed.z), star) * twinkle * step(seed.w, 0.6 + 0.4 * star);
-  vAlpha = mix(aNight, 0.92 * smoothstep(0.012, 0.045, toDot), k);
+  vec3 ink = mix(vec3(0.01, 0.40, 0.68), vec3(0.03, 0.62, 0.85), seed.w);
+  ink = mix(ink, vec3(0.012, 0.016, 0.37), step(0.7, seed.z));
+  vColor = mix(dark, ink, uDay);
+  vAlpha = mix(0.75 * smoothstep(15.0, 6.0, r), 0.8 * step(0.80, seed.z), star) * twinkle * step(seed.w, 0.6 + 0.4 * star);
 
-  gl_Position = projectionMatrix * viewMatrix * vec4(pos, z, 1.0);
-  float size = mix(0.8 + 1.5 * seed.x * seed.x + star * seed.w, 1.25 + 0.55 * seed.x, k);
+  gl_Position = projectionMatrix * viewMatrix * vec4(pos, 1.0);
+  float size = 0.8 + 1.5 * seed.x * seed.x + star * seed.w;
   gl_PointSize = max(1.0, size * uPx * 5.0 / gl_Position.w);
 }`;
 
@@ -199,19 +177,14 @@ function noiseTexture() {
   return tex;
 }
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => {
   const c = Math.max(0, Math.min(1, t));
   return c * c * (3 - 2 * c);
 };
 
-export async function mountHero3D(host: HTMLElement): Promise<boolean> {
+export function mountHero3D(host: HTMLElement): boolean {
   let renderer: WebGLRenderer;
-  let points: Uint16Array;
   try {
-    const res = await fetch(figureUrl);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    points = new Uint16Array(await res.arrayBuffer());
     renderer = new WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' });
   } catch (err) {
     console.error('Efek 3D dilewati:', err);
@@ -243,17 +216,11 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     blendDst: OneMinusSrcAlphaFactor,
   } as const;
 
-  // Debu / sosok
-  const count = Math.min(points.length / 2, mobile ? 20000 : 42000);
-  const target = new Float32Array(count * 3);
-  const seed = new Float32Array(count * 4).map(() => Math.random());
-  for (let i = 0; i < count; i++) {
-    target[i * 3] = points[i * 2] / 65535;
-    target[i * 3 + 1] = points[i * 2 + 1] / 65535;
-  }
+  // Debu dan bintang; posisi dihitung di shader dari angka acak
+  const count = mobile ? 20000 : 42000;
   const dustGeo = new BufferGeometry();
-  dustGeo.setAttribute('position', new BufferAttribute(target, 3));
-  dustGeo.setAttribute('seed', new BufferAttribute(seed, 4));
+  dustGeo.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
+  dustGeo.setAttribute('seed', new BufferAttribute(new Float32Array(count * 4).map(() => Math.random()), 4));
   const dustMat = new ShaderMaterial({
     ...blend,
     vertexShader: DUST_VERT,
@@ -261,13 +228,8 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     uniforms: {
       ...shared,
       uScale: { value: 0.1 },
-      uFigure: { value: 1.7 },
       uPx: { value: ratio },
       uCenter: { value: new Vector2() },
-      uFigureAt: { value: new Vector2() },
-      uDot: { value: new Vector2() },
-      uPointer: { value: new Vector2(9, 9) },
-      uTilt: { value: new Vector2() },
     },
   });
   const dust = new Points(dustGeo, dustMat);
@@ -279,14 +241,14 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     ...blend,
     vertexShader: HOLE_VERT,
     fragmentShader: HOLE_FRAG,
-    uniforms: { ...shared, uReach: { value: 11 }, uNoise: { value: noiseTexture() } },
+    uniforms: { ...shared, uReach: { value: REACH }, uNoise: { value: noiseTexture() } },
   });
   const hole = new Mesh(new PlaneGeometry(2, 2), holeMat);
   hole.renderOrder = 1;
   scene.add(hole);
 
   // Tata letak: di kanan pada layar lebar, di ruang kosong atas teks pada HP
-  const place = { x: 0, y: 0, scale: 0.1, figure: 1.7 };
+  const place = { x: 0, y: 0, scale: 0.1 };
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
@@ -295,7 +257,7 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     camera.updateProjectionMatrix();
     const wide = aspect > 1.15;
     if (wide) {
-      Object.assign(place, { x: Math.min(aspect - 0.86, 1), y: -0.03, figure: 1.72, scale: 0.1 });
+      Object.assign(place, { x: Math.min(aspect - 0.86, 1), y: -0.03, scale: 0.1 });
       host.style.opacity = '';
       return;
     }
@@ -304,7 +266,7 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     const room = top - 56; // di bawah bar atas
     const size = Math.max(room, 220) / (h / 2);
     const middle = 1 - (56 + Math.max(room, 220) / 2) / (h / 2);
-    Object.assign(place, { x: 0, y: middle, figure: Math.min(size * 1.08, aspect * 2), scale: Math.min(size * 0.1, aspect * 0.135) });
+    Object.assign(place, { x: 0, y: middle, scale: Math.min(size * 0.1, aspect * 0.135) });
     host.style.opacity = room < 170 ? '0.4' : ''; // layar pendek: redupkan supaya teks terbaca
   };
   resize();
@@ -366,28 +328,27 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
 
     const goal = isDay();
     day += Math.sign(goal - day) * Math.min(Math.abs(goal - day), dt / TRANSITION);
-    shared.uDay.value = day;
-    const shrink = smooth(day / 0.6);
+    shared.uDay.value = smooth((day - 0.35) / 0.3);
+    // 0 di kedua ujung, 1 di tengah pergantian: menciut lalu mekar lagi
+    const shrink = 1 - smooth(Math.abs(day * 2 - 1));
 
     const ease = 1 - Math.exp(-dt * 5);
     if (pointer.x < 8) near.lerp(pointer, 1 - Math.exp(-dt * 12));
-    const dotX = place.x + FIGURE_DOT.x * place.figure;
-    const dotY = place.y + FIGURE_DOT.y * place.figure;
-    let cx = mix(place.x + Math.sin(time * 0.31) * 0.018, dotX, shrink);
-    let cy = mix(place.y + Math.sin(time * 0.47) * 0.022, dotY, shrink);
+    let cx = place.x + Math.sin(time * 0.31) * 0.018;
+    let cy = place.y + Math.sin(time * 0.47) * 0.022;
 
     // Kedekatan mouse: piringan berputar lebih cepat, lebih terang, dan condong ke arah mouse
     const dx = near.x - cx, dy = near.y - cy;
     const dist2 = dx * dx + dy * dy;
-    const wanted = pointer.x > 8 ? 0 : Math.exp(-dist2 / mix(0.42, 0.06, shrink));
+    const wanted = pointer.x > 8 ? 0 : Math.exp(-dist2 / 0.42);
     hover += (wanted - hover) * ease;
     shared.uHover.value = hover;
     shared.uSpin.value += dt * (1 + hover * 2.6 + Math.sin(day * Math.PI) * 5);
     const active = pointer.x > 8 ? 0 : 1;
     tilt.x += (active * Math.max(-1, Math.min(1, dx)) - tilt.x) * ease;
     tilt.y += (active * Math.max(-1, Math.min(1, dy)) - tilt.y) * ease;
-    cx += dx * hover * 0.07 * (1 - shrink);
-    cy += dy * hover * 0.07 * (1 - shrink);
+    cx += dx * hover * 0.07;
+    cy += dy * hover * 0.07;
 
     euler.set(
       0.2 + Math.sin(time * 0.23) * 0.045 - tilt.y * 0.28,
@@ -397,21 +358,13 @@ export async function mountHero3D(host: HTMLElement): Promise<boolean> {
     );
     shared.uOrient.value.setFromMatrix4(matrix.makeRotationFromEuler(euler));
 
-    // Menciut secara eksponensial supaya terasa "runtuh" ke satu titik
-    const scale = place.scale * Math.pow((0.0055 * place.figure) / 1.72 / place.scale, shrink);
-    const reach = mix(11, 42, shrink);
-    holeMat.uniforms.uReach.value = reach;
+    const scale = place.scale * Math.pow(0.06, shrink); // eksponensial supaya terasa runtuh
     hole.position.set(cx, cy, 0);
-    hole.scale.setScalar(scale * reach);
+    hole.scale.setScalar(scale * REACH);
 
     const u = dustMat.uniforms;
     u.uScale.value = scale;
-    u.uFigure.value = place.figure;
     u.uCenter.value.set(cx, cy);
-    u.uFigureAt.value.set(place.x, place.y);
-    u.uDot.value.set(dotX, dotY);
-    u.uPointer.value.copy(near);
-    u.uTilt.value.copy(tilt);
     renderer.render(scene, camera);
   });
   return true;

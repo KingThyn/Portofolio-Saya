@@ -16,7 +16,7 @@ import { site } from '../data/site';
   >
   </div>
 
-  <!-- Lubang hitam (malam) / titik di atas tangan (siang) (dimuat belakangan, mati otomatis di perangkat lemah) -->
+  <!-- Lubang hitam 3D (dimuat belakangan, mati otomatis di perangkat lemah) -->
   <div
     data-hero3d
     class="absolute inset-0 opacity-0 transition-opacity duration-1000 [mask-image:linear-gradient(#000_82%,transparent)]"
@@ -114,8 +114,8 @@ import { site } from '../data/site';
     (nav.deviceMemory ?? 4) >= 2;
   if (host && capable) {
     const start = () =>
-      import('../scripts/hero3d').then(async ({ mountHero3D }) => {
-        if (await mountHero3D(host)) host.classList.replace('opacity-0', 'opacity-100');
+      import('../scripts/hero3d').then(({ mountHero3D }) => {
+        if (mountHero3D(host)) host.classList.replace('opacity-0', 'opacity-100');
       });
     if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
     else setTimeout(start, 600);
