@@ -15,17 +15,17 @@ const initials = site.name
   <div class="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
     <div data-reveal class="card relative overflow-hidden p-6">
       <div
-        class="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl"
-        style="background: linear-gradient(135deg, var(--p2), var(--p3))"
+        class="relative mx-auto aspect-square w-full max-w-xs rounded-2xl p-1.5"
+        style="background: linear-gradient(135deg, var(--p2), var(--p3), var(--p4)); box-shadow: 0 0 36px var(--glow)"
       >
         {
           site.photo ? (
             <img
               src={url(site.photo)}
               alt={`Foto ${site.name}`}
-              class="size-full object-cover"
-              width="400"
-              height="400"
+              class="size-full rounded-[0.65rem] object-cover"
+              width="800"
+              height="800"
               loading="lazy"
             />
           ) : (

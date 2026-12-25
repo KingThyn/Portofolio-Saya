@@ -8,7 +8,7 @@ export const site = {
   location: 'Tasikmalaya, Indonesia',
   email: 'lutfimuza980@gmail.com',
   // Foto profil: taruh file di public/profile.jpg lalu isi '/profile.jpg'. Kosong = tampil inisial.
-  photo: '',
+  photo: '/profile.jpg',
   socials: [
     { label: 'GitHub', href: 'https://github.com/KingThyn', icon: 'github' },
     // Tambahkan LinkedIn, itch.io, Instagram di sini bila sudah ada:
