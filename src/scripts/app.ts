@@ -9,7 +9,7 @@ function setTheme(theme: 'light' | 'dark') {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('theme', theme);
   const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
-  if (meta) meta.content = theme === 'light' ? '#f5f5f0' : '#07080d';
+  if (meta) meta.content = theme === 'light' ? '#f0fafd' : '#08061c';
   document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
 }
 export function toggleTheme() {

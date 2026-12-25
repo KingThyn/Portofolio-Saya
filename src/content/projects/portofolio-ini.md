@@ -6,7 +6,7 @@ summary: "Situs yang sedang kamu buka: dibangun ulang dengan Astro, Tailwind, GS
 tech: ["Astro", "Tailwind CSS", "GSAP", "Three.js", "TypeScript"]
 repo: "https://github.com/KingThyn/Portofolio-Saya"
 demo: "https://kingthyn.github.io/Portofolio-Saya/"
-order: 5
+order: 3
 ---
 
 Portofolio ini dibangun ulang dari template tugas kuliah menjadi situs statis modern.

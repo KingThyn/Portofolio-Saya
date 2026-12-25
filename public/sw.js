@@ -1,6 +1,6 @@
 // Service worker sederhana: halaman selalu ambil versi terbaru dari internet dulu
 // (cadangan offline dari cache), aset statis disajikan dari cache.
-const CACHE = 'lutfi-portfolio-v2';
+const CACHE = 'lutfi-portfolio-v3';
 const SCOPE = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (event) => {

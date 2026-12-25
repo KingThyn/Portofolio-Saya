@@ -18,9 +18,10 @@ npm run build    # cek tipe + build ke folder dist/
 | --- | --- |
 | Nama, email, sosial media, tentang, timeline, skill | `src/data/site.ts` |
 | Foto profil | taruh di `public/profile.jpg`, lalu isi `photo: '/profile.jpg'` di `src/data/site.ts` |
+| Warna tema (malam: Tokyo Night, siang: Ocean Blue) | bagian atas `src/styles/global.css` |
 | Project | satu file Markdown per project di `src/content/projects/` |
 
-Untuk mengisi slot project: buka file `slot-...md`, ganti judul, ringkasan, teknologi, `repo`/`demo`,
+Untuk mengisi slot project: buka file yang berisi `placeholder: true`, ganti judul, ringkasan, teknologi, `repo`/`demo`,
 lalu set `placeholder: false` dan `status: rilis`. Untuk project baru, salin salah satu file dan beri nama baru.
 
 ## Form kontak

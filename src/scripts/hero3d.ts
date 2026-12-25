@@ -47,7 +47,7 @@ export function mountHero3D(host: HTMLElement): boolean {
 
   const applyTheme = () => {
     dots.color = cssColor('--ai');
-    wire.color = cssColor('--game');
+    wire.color = cssColor('--p3');
   };
   applyTheme();
   document.addEventListener('themechange', applyTheme);

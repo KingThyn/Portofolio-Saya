@@ -6,7 +6,7 @@ summary: "RPG 2D top-down ala Ultima: kota pixel art dengan atap yang menghilang
 tech: ["Godot 4", "GDScript", "Pixel Art"]
 engine: "Godot"
 demo: "https://kingthyn.github.io/Portofolio-Saya/games/ravenmoor/"
-order: 4
+order: 2
 ---
 
 Ravenmoor adalah RPG 2D bergaya game klasik seperti Ultima, dibuat dengan Godot 4 dan diekspor ke HTML5.

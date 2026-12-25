@@ -16,7 +16,7 @@ const initials = site.name
     <div data-reveal class="card relative overflow-hidden p-6">
       <div
         class="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl"
-        style="background: linear-gradient(135deg, var(--ai), var(--game))"
+        style="background: linear-gradient(135deg, var(--p2), var(--p3))"
       >
         {
           site.photo ? (
@@ -29,7 +29,7 @@ const initials = site.name
               loading="lazy"
             />
           ) : (
-            <span class="grid size-full place-items-center text-7xl font-bold text-black/80">{initials}</span>
+            <span class="grid size-full place-items-center text-7xl font-bold text-white">{initials}</span>
           )
         }
       </div>

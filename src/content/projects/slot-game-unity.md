@@ -6,7 +6,7 @@ placeholder: true
 summary: "Slot kosong untuk game yang dibuat dengan Unity. Nanti diisi screenshot, video gameplay, dan link itch.io."
 tech: ["Unity", "C#"]
 engine: "Unity"
-order: 3
+order: 20
 ---
 
 Slot ini disiapkan untuk game Unity pertama yang dirilis.
