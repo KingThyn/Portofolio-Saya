@@ -175,7 +175,7 @@ html.lenis body {
   color: var(--ai);
 }
 
-/* ---------- Kursor bayangan ungu ----------
+/* ---------- Kursor: ungu (malam), biru (siang) ----------
    Kursor asli browser (tanpa JS). Dua angka setelah url = titik klik: ujung panah / ujung jari. */
 html {
   cursor: url('../assets/cursors/panah.png') 4 3, auto;
@@ -189,6 +189,14 @@ select,
 [role='button'] {
   cursor: url('../assets/cursors/tangan.png') 8 7, pointer;
   cursor: image-set(url('../assets/cursors/tangan.png') 1x, url('../assets/cursors/tangan@2x.png') 2x) 8 7, pointer;
+}
+[data-theme='light'] {
+  cursor: url('../assets/cursors/panah-siang.png') 3 3, auto;
+  cursor: image-set(url('../assets/cursors/panah-siang.png') 1x, url('../assets/cursors/panah-siang@2x.png') 2x) 3 3, auto;
+}
+[data-theme='light'] :is(a, button, summary, label, select, [role='button']) {
+  cursor: url('../assets/cursors/tangan-siang.png') 6 2, pointer;
+  cursor: image-set(url('../assets/cursors/tangan-siang.png') 1x, url('../assets/cursors/tangan-siang@2x.png') 2x) 6 2, pointer;
 }
 input,
 textarea {
