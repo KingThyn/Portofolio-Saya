@@ -21,6 +21,7 @@
   --ai: var(--p4);
   --game: #be8cf2;
   --web: #93a4ff;
+  --app: #6fe3c4;
   --on-accent: var(--p1);
   --glow: rgb(199 36 177 / 0.45);
   --gradient-text: linear-gradient(100deg, var(--p4), #dc4cc8);
@@ -40,6 +41,7 @@
   --ai: #026fa9;
   --game: #3f3fb8;
   --web: #0b7285;
+  --app: #0a7560;
   --on-accent: #ffffff;
   --glow: rgb(72 203 228 / 0.5);
   --gradient-text: linear-gradient(100deg, var(--p1), var(--p2));
@@ -56,6 +58,7 @@
   --color-ai: var(--ai);
   --color-game: var(--game);
   --color-web: var(--web);
+  --color-app: var(--app);
   --color-on-accent: var(--on-accent);
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;

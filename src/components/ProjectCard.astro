@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
+import Price from './Price.astro';
 import { categories, statuses, url } from '../data/site';
 
 interface Props {
@@ -8,11 +9,10 @@ interface Props {
 }
 const { project } = Astro.props;
 const d = project.data;
-const icon = { ai: 'cpu', game: 'gamepad', web: 'code' }[d.category] as 'cpu' | 'gamepad' | 'code';
+const icon = ({ app: 'phone', ai: 'cpu', game: 'gamepad', web: 'code' } as const)[d.category];
 ---
 
-<a
-  href={url(`projects/${project.id}/`)}
+<article
   data-tilt
   data-category={d.category}
   class:list={[
@@ -22,32 +22,59 @@ const icon = { ai: 'cpu', game: 'gamepad', web: 'code' }[d.category] as 'cpu' | 
   style={`--accent: var(--${d.category})`}
 >
   <div
-    class="relative grid aspect-[16/10] place-items-center overflow-hidden border-b border-line"
+    class="relative isolate grid aspect-[16/10] place-items-center overflow-hidden border-b border-line"
     style="background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%), var(--surface-2)"
   >
     <div class="bg-grid absolute inset-0 opacity-70"></div>
-    <span
-      class="relative grid size-16 place-items-center rounded-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-      style="background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent)"
-    >
-      <Icon name={icon} size={30} />
-    </span>
-    <span class="chip absolute left-3 top-3 !bg-surface/80 backdrop-blur" style="color: var(--accent)">
+    {
+      d.shots.length ? (
+        <div class="absolute inset-x-0 top-12 flex justify-center">
+          {d.shots.slice(0, 3).map((shot, i) => (
+            <img
+              src={url(`apps/${project.id}/${shot.file}`)}
+              alt={shot.alt}
+              width="540"
+              height="1160"
+              loading="lazy"
+              decoding="async"
+              class:list={[
+                'h-auto w-[34%] rounded-xl border border-line shadow-xl transition-transform duration-500',
+                i === 1 ? 'z-10 group-hover:-translate-y-2' : 'mt-6',
+                i === 0 && '-mr-[6%] -rotate-6',
+                i === 2 && '-ml-[6%] rotate-6',
+              ]}
+            />
+          ))}
+        </div>
+      ) : (
+        <span
+          class="relative grid size-16 place-items-center rounded-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+          style="background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent)"
+        >
+          <Icon name={icon} size={30} />
+        </span>
+      )
+    }
+    <span class="chip absolute left-3 top-3 z-20 !bg-surface/80 backdrop-blur" style="color: var(--accent)">
       {categories[d.category].label}{d.engine && ` · ${d.engine}`}
     </span>
-    <span class="chip absolute right-3 top-3 !bg-surface/80 backdrop-blur">
+    <span class="chip absolute right-3 top-3 z-20 !bg-surface/80 backdrop-blur">
       {statuses[d.status]}
     </span>
   </div>
   <div class="flex flex-1 flex-col p-5">
-    <h3 class="text-lg font-semibold" style={`view-transition-name: title-${project.id}`}>{d.title}</h3>
+    <h3 class="text-lg font-semibold" style={`view-transition-name: title-${project.id}`}>
+      {/* Tautan melebar menutupi seluruh kartu; tombol beli berada di atasnya */}
+      <a href={url(`projects/${project.id}/`)} class="after:absolute after:inset-0 after:z-20 after:content-['']">{d.title}</a>
+    </h3>
     <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{d.summary}</p>
     <ul class="mt-4 flex flex-wrap gap-1.5">
       {d.tech.slice(0, 4).map((t) => <li class="chip !text-[0.7rem]">{t}</li>)}
     </ul>
+    {d.price && <Price title={d.title} price={d.price} salePrice={d.salePrice} buy={d.buy} class="relative z-30 mt-5" />}
     <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium" style="color: var(--accent)">
       {d.placeholder ? 'Lihat rencana' : 'Lihat detail'}
       <Icon name="arrowRight" size={16} class="transition-transform group-hover:translate-x-1" />
     </span>
   </div>
-</a>
+</article>

@@ -6,7 +6,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['ai', 'game', 'web']),
+    category: z.enum(['app', 'ai', 'game', 'web']),
     status: z.enum(['rilis', 'dikembangkan', 'segera']),
     // true = slot kosong yang menunggu project asli
     placeholder: z.boolean().default(false),
@@ -15,6 +15,13 @@ const projects = defineCollection({
     engine: z.string().optional(),
     repo: z.url().optional(),
     demo: z.url().optional(),
+    // Khusus aplikasi yang dijual (harga dalam rupiah)
+    price: z.number().optional(),
+    salePrice: z.number().optional(),
+    // Tautan checkout. Kosong = tombol beli membuka email pemesanan.
+    buy: z.url().optional(),
+    // Screenshot di public/apps/<nama file>/. Tiga pertama tampil di kartu, yang kedua di tengah.
+    shots: z.array(z.object({ file: z.string(), alt: z.string() })).default([]),
     order: z.number().default(99),
   }),
 });

@@ -6,6 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const filters = [
   { id: 'all', label: 'Semua' },
+  { id: 'app', label: 'Aplikasi' },
   { id: 'ai', label: 'AI' },
   { id: 'game', label: 'Game' },
   { id: 'web', label: 'Web' },
@@ -16,7 +17,7 @@ const count = (id: string) => (id === 'all' ? projects.length : projects.filter(
 <section id="project" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
   <SectionHead
     label="03 / Project"
-    title="Project AI, game, dan web."
+    title="Aplikasi, AI, game, dan web."
     text="Kartu bergaris putus-putus adalah project yang masih direncanakan dan segera menyusul."
   />
 

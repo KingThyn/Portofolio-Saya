@@ -48,6 +48,7 @@ export const skills = [
 ];
 
 export const categories = {
+  app: { label: 'Aplikasi', long: 'Aplikasi Android' },
   ai: { label: 'AI', long: 'AI Engineering' },
   game: { label: 'Game', long: 'Game Development' },
   web: { label: 'Web', long: 'Web Development' },
@@ -58,6 +59,12 @@ export const statuses = {
   dikembangkan: 'Dikembangkan',
   segera: 'Segera hadir',
 } as const;
+
+export const rupiah = (n: number) => `Rp${n.toLocaleString('id-ID')}`;
+
+/** Tautan tombol beli: checkout bila ada, kalau belum ada lewat email. */
+export const buyLink = (title: string, buy?: string) =>
+  buy ?? `mailto:${site.email}?subject=${encodeURIComponent(`Beli ${title}`)}`;
 
 /** Gabungkan path dengan base URL situs (GitHub Pages ada di subfolder). */
 export function url(path = '') {

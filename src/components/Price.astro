@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { buyLink, rupiah } from '../data/site';
+
+interface Props {
+  title: string;
+  price: number;
+  salePrice?: number;
+  buy?: string;
+  class?: string;
+}
+const { title, price, salePrice, buy, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap items-center justify-between gap-3', className]}>
+  <p class="flex items-baseline gap-2">
+    {salePrice && <s class="text-sm text-muted"><span class="sr-only">Harga normal </span>{rupiah(price)}</s>}
+    <strong class="text-xl" style="color: var(--accent)">
+      {salePrice && <span class="sr-only">Harga sale </span>}{rupiah(salePrice ?? price)}
+    </strong>
+    {salePrice && <span class="chip !text-[0.7rem]" style="color: var(--accent)">Sale</span>}
+  </p>
+  <a
+    href={buyLink(title, buy)}
+    {...(buy ? { target: '_blank', rel: 'noopener' } : {})}
+    aria-label={`Beli ${title}`}
+    class="btn btn-primary !px-5 !py-2.5 text-sm"
+    style="background: var(--accent)"
+  >
+    <Icon name="cart" size={16} /> Beli
+  </a>
+</div>
