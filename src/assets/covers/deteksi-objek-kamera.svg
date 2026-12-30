@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path d="M0 730H1600" stroke-width="10" style="stroke:color-mix(in srgb,var(--muted) 70%,transparent)"/>
+<g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" style="stroke:color-mix(in srgb,var(--muted) 70%,transparent)"><path d="M70 560H190V730H70ZM100 560L80 430M135 560V400M165 560L190 440"/><path d="M1400 730V480M1330 480H1510L1470 370H1370ZM1350 730H1450"/></g>
+<rect x="220" y="270" width="1110" height="560" rx="76" style="fill:var(--text)"/><rect x="246" y="296" width="1058" height="508" rx="52" style="fill:var(--surface)"/><circle cx="286" cy="550" r="15" style="fill:var(--text)"/>
+<path d="M246 730H1304V752a52 52 0 0 1 -52 52H298a52 52 0 0 1 -52 -52Z" style="fill:color-mix(in srgb,var(--accent) 22%,var(--surface-2))"/>
+<g transform="translate(-90 0)">
+<path d="M700 545H740a62 62 0 0 1 0 124H690" fill="none" stroke-width="28" style="stroke:color-mix(in srgb,var(--accent) 60%,var(--surface))"/><path d="M480 500H710V640Q710 730 620 730H570Q480 730 480 640Z" style="fill:color-mix(in srgb,var(--accent) 60%,var(--surface))"/><ellipse cx="595" cy="500" rx="115" ry="24" style="fill:color-mix(in srgb,var(--accent) 25%,var(--text))"/>
+<rect x="444" y="444" width="390" height="308" stroke-width="12" fill="none" style="stroke:var(--accent)"/><rect x="438" y="372" width="276" height="74" style="fill:var(--accent)"/>
+<text x="464" y="427" font-size="56" font-weight="600" text-anchor="start" style="font-family:var(--font-mono);fill:var(--bg)">cangkir</text>
+</g>
+<rect x="870" y="640" width="300" height="90" rx="14" style="fill:color-mix(in srgb,var(--accent) 60%,var(--surface))"/><rect x="900" y="550" width="240" height="90" rx="14" style="fill:color-mix(in srgb,var(--accent) 35%,var(--text))"/><path d="M925 640V730M955 550V640" stroke-width="16" style="stroke:var(--surface)"/>
+<rect x="846" y="516" width="344" height="236" stroke-width="12" fill="none" style="stroke:var(--accent)"/><rect x="840" y="444" width="176" height="74" style="fill:var(--accent)"/>
+<text x="866" y="499" font-size="56" font-weight="600" text-anchor="start" style="font-family:var(--font-mono);fill:var(--bg)">buku</text>
+<path d="M1600 1000V700Q1500 640 1400 650L1262 668a44 44 0 0 0 8 88L1360 760Q1330 860 1380 1000Z" stroke-width="8" stroke-linejoin="round" style="fill:color-mix(in srgb,var(--accent) 35%,var(--surface-2));stroke:var(--accent)"/>
+</svg>

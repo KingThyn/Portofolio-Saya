@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path d="M370 570C480 570 460 325 570 325" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M880 325C980 325 950 570 1050 570" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 18"/>
+<path d="M370 570C480 570 460 570 570 570" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M880 570C980 570 950 570 1050 570" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 18"/>
+<path d="M370 570C480 570 460 815 570 815" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M880 815C980 815 950 570 1050 570" style="fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 18"/>
+<rect x="80" y="425" width="290" height="290" rx="48" style="fill:var(--accent)"/>
+<text x="225" y="648" text-anchor="middle" style="font-family:var(--font-sans);font-size:230px;font-weight:700;fill:var(--surface)">?</text>
+<rect x="570" y="220" width="310" height="210" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<path d="M572 266H878" style="stroke:var(--line);stroke-width:5"/>
+<circle cx="602" cy="244" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="628" cy="244" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="654" cy="244" r="8" style="fill:var(--muted);opacity:.6"/>
+<rect x="604" y="294" width="150" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="604" y="338" width="220" height="24" rx="12.0" style="fill:var(--accent);opacity:1"/>
+<rect x="604" y="382" width="110" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<circle cx="880" cy="224" r="38" style="fill:var(--accent)"/>
+<text x="880" y="241" text-anchor="middle" style="font-family:var(--font-mono);font-size:48px;font-weight:700;fill:var(--surface)">1</text>
+<rect x="570" y="465" width="310" height="210" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<path d="M572 511H878" style="stroke:var(--line);stroke-width:5"/>
+<circle cx="602" cy="489" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="628" cy="489" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="654" cy="489" r="8" style="fill:var(--muted);opacity:.6"/>
+<rect x="604" y="539" width="170" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="604" y="583" width="120" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="604" y="627" width="220" height="24" rx="12.0" style="fill:var(--accent);opacity:1"/>
+<circle cx="880" cy="469" r="38" style="fill:var(--accent)"/>
+<text x="880" y="486" text-anchor="middle" style="font-family:var(--font-mono);font-size:48px;font-weight:700;fill:var(--surface)">2</text>
+<rect x="570" y="710" width="310" height="210" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<path d="M572 756H878" style="stroke:var(--line);stroke-width:5"/>
+<circle cx="602" cy="734" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="628" cy="734" r="8" style="fill:var(--muted);opacity:.6"/>
+<circle cx="654" cy="734" r="8" style="fill:var(--muted);opacity:.6"/>
+<rect x="604" y="784" width="130" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="604" y="828" width="200" height="24" rx="12.0" style="fill:var(--accent);opacity:1"/>
+<rect x="604" y="872" width="160" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<circle cx="880" cy="714" r="38" style="fill:var(--accent)"/>
+<text x="880" y="731" text-anchor="middle" style="font-family:var(--font-mono);font-size:48px;font-weight:700;fill:var(--surface)">3</text>
+<rect x="1050" y="210" width="470" height="720" rx="28" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<text x="1096" y="296" text-anchor="start" style="font-family:var(--font-sans);font-size:60px;font-weight:700;fill:var(--text)">Laporan</text>
+<rect x="1096" y="345" width="370" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="1096" y="390" width="270" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<text x="1380" y="416" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">[1]</text>
+<rect x="1096" y="460" width="370" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="1096" y="505" width="210" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<text x="1320" y="531" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">[2]</text>
+<rect x="1096" y="575" width="370" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="1096" y="620" width="270" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<text x="1380" y="646" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">[3]</text>
+<path d="M1096 685H1474" style="stroke:var(--accent);stroke-width:5;opacity:.6"/>
+<text x="1096" y="754" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">1.</text>
+<rect x="1166" y="729" width="270" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<text x="1096" y="816" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">2.</text>
+<rect x="1166" y="791" width="210" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<text x="1096" y="878" text-anchor="start" style="font-family:var(--font-mono);font-size:46px;font-weight:700;fill:var(--accent)">3.</text>
+<rect x="1166" y="853" width="250" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <!-- Baju di gantungan, warnanya sama dengan warna yang dipilih -->
+  <g style="fill:none;stroke:var(--muted);stroke-width:14;stroke-linecap:round;stroke-linejoin:round">
+    <path d="M480 316v-32c0-18 38-20 38-52a38 38 0 0 0-76 0"/>
+    <path d="M480 316 350 372M480 316l130 56"/>
+  </g>
+  <path d="M372 350 252 398c-20 8-34 22-44 42L112 622c-6 12-2 24 10 30l118 58c12 6 24 1 29-11l33-75v262c0 20 14 34 34 34h288c20 0 34-14 34-34V624l33 75c5 12 17 17 29 11l118-58c12-6 16-18 10-30L752 440c-10-20-24-34-44-42L588 350c-20 56-60 82-108 82s-88-26-108-82Z" style="fill:color-mix(in srgb,var(--accent) 78%,var(--surface));stroke:var(--accent);stroke-width:10;stroke-linejoin:round"/>
+  <g style="fill:none;stroke:var(--surface);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.55">
+    <path d="M338 368c24 72 78 108 142 108s118-36 142-108"/>
+    <path d="M302 624v-84M658 624v-84"/>
+    <path d="m138 606 128 62M822 606l-128 62"/>
+    <path d="M326 868h308" style="stroke-dasharray:22 20"/>
+  </g>
+  <rect x="534" y="540" width="76" height="84" rx="10" style="fill:none;stroke:var(--surface);stroke-width:10;opacity:.55"/>
+
+  <!-- Pilihan warna: yang pertama terpilih -->
+  <g style="stroke:var(--muted);stroke-width:6">
+    <circle cx="1010" cy="286" r="46" style="fill:var(--accent);stroke:none"/>
+    <circle cx="1154" cy="286" r="46" style="fill:var(--text)"/>
+    <circle cx="1298" cy="286" r="46" style="fill:var(--muted)"/>
+    <circle cx="1442" cy="286" r="46" style="fill:var(--surface-2)"/>
+  </g>
+  <circle cx="1010" cy="286" r="62" style="fill:none;stroke:var(--accent);stroke-width:10"/>
+
+  <!-- Pilihan ukuran: M terpilih, XL habis -->
+  <g style="fill:var(--surface);stroke:var(--muted);stroke-width:6">
+    <rect x="948" y="400" width="124" height="124" rx="24"/>
+    <rect x="1092" y="400" width="124" height="124" rx="24" style="fill:var(--accent);stroke:var(--accent)"/>
+    <rect x="1236" y="400" width="124" height="124" rx="24"/>
+    <rect x="1380" y="400" width="124" height="124" rx="24" style="stroke-dasharray:16 12;opacity:.7"/>
+  </g>
+  <g text-anchor="middle" style="font-family:var(--font-sans);font-size:64px;font-weight:700;fill:var(--text)">
+    <text x="1010" y="485">S</text>
+    <text x="1154" y="485" style="fill:var(--surface)">M</text>
+    <text x="1298" y="485">L</text>
+    <text x="1442" y="485" style="fill:var(--muted)">XL</text>
+  </g>
+  <path d="m1400 504 84-84" style="stroke:var(--muted);stroke-width:8;stroke-linecap:round"/>
+
+  <!-- Keranjang berisi baju terlipat -->
+  <g style="stroke-linejoin:round">
+    <rect x="1130" y="612" width="250" height="110" rx="20" style="fill:color-mix(in srgb,var(--accent) 78%,var(--surface));stroke:var(--accent);stroke-width:8"/>
+    <path d="M1205 614c10 34 28 48 50 48s40-14 50-48" style="fill:none;stroke:var(--surface);stroke-width:8;opacity:.6"/>
+    <path d="M1056 690h398l-42 146c-4 14-14 22-28 22h-254c-14 0-24-8-28-22Z" style="fill:var(--surface);stroke:var(--text);stroke-width:14"/>
+    <path d="M948 622h62c14 0 23 7 27 20l19 48" style="fill:none;stroke:var(--text);stroke-width:14;stroke-linecap:round"/>
+    <path d="m1168 734 12 80M1255 734v80M1342 734l-12 80" style="fill:none;stroke:var(--muted);stroke-width:10;stroke-linecap:round"/>
+  </g>
+  <g style="fill:var(--surface);stroke:var(--text);stroke-width:14">
+    <circle cx="1158" cy="904" r="24"/>
+    <circle cx="1352" cy="904" r="24"/>
+  </g>
+</svg>

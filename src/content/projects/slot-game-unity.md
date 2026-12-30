@@ -1,18 +1,18 @@
 ---
-title: "Slot Game Unity"
+title: "Game Unity Pertama"
 category: game
 status: segera
 placeholder: true
-summary: "Slot kosong untuk game yang dibuat dengan Unity. Nanti diisi screenshot, video gameplay, dan link itch.io."
+summary: "Game Unity pertama yang akan saya rilis. Gameplay dan tautan mainnya menyusul."
 tech: ["Unity", "C#"]
 engine: "Unity"
 order: 20
 ---
 
-Slot ini disiapkan untuk game Unity pertama yang dirilis.
+Game ini belum dirilis.
 
-## Yang sebaiknya ditampilkan
+## Yang akan ditampilkan
 
-- Screenshot atau GIF gameplay.
-- Link untuk dimainkan (itch.io atau build WebGL).
-- Peran kamu: programming, desain level, art, dan sebagainya.
+- Screenshot dan video gameplay.
+- Tautan untuk memainkannya (itch.io atau build WebGL).
+- Bagian yang saya kerjakan.

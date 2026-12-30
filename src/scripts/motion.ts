@@ -9,11 +9,19 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis: Lenis | null = null;
 
 export function scrollToHash(hash: string) {
-  const target = document.querySelector<HTMLElement>(hash);
+  let id = hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // hash rusak (mis. "#%"): pakai apa adanya
+  }
+  const target = document.getElementById(id);
   if (!target) return false;
-  if (lenis) lenis.scrollTo(target, { offset: -72 });
+  if (lenis) lenis.scrollTo(target) /* jarak header diambil dari scroll-padding-top */;
   else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   history.replaceState(null, '', hash);
+  // Tautan "Lewati ke isi" harus ikut memindahkan fokus keyboard
+  if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
   return true;
 }
 
@@ -29,6 +37,8 @@ export function initMotion() {
 
   // Link ke bagian di halaman yang sama: scroll halus
   document.addEventListener('click', (e) => {
+    // Ctrl/Cmd+klik dan sejenisnya tetap membuka tab baru
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
     if (!a || a.target === '_blank') return;
     const link = new URL(a.href, location.href);
@@ -37,9 +47,14 @@ export function initMotion() {
   });
 
   // Datang dari halaman lain dengan #hash
-  if (location.hash) requestAnimationFrame(() => scrollToHash(location.hash));
+  // (bukan saat back/reload: browser memulihkan posisi scroll sendiri)
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (location.hash && nav?.type === 'navigate') requestAnimationFrame(() => scrollToHash(location.hash));
 
   if (reduced) return;
+
+  // Tinggi halaman berubah (mis. filter project): hitung ulang posisi animasi scroll
+  window.addEventListener('layoutchange', () => ScrollTrigger.refresh());
 
   // Judul utama muncul per huruf
   const title = document.querySelector<HTMLElement>('[data-split]');

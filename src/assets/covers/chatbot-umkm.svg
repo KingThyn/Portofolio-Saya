@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path d="M250 380H1350V800H250Z" style="fill:var(--surface)"/>
+<path d="M250 380h34v550h-34zM1316 380h34v550h-34z" style="fill:color-mix(in srgb,var(--accent) 55%,var(--surface))"/>
+<path d="M1010 800V730Q1010 640 1100 640H1160Q1250 640 1250 730V800Z" style="fill:color-mix(in srgb,var(--accent) 45%,var(--surface))"/>
+<path d="M1075 800V700H1185V800Z" style="fill:var(--accent)"/><path d="M1090 700V642M1170 700V642" stroke-width="14" style="stroke:var(--accent)"/>
+<circle cx="1130" cy="560" r="68" style="fill:color-mix(in srgb,var(--accent) 65%,var(--surface))"/>
+<path d="M1056 550A74 74 0 0 1 1204 550L1226 562H1056Z" style="fill:var(--accent)"/>
+<rect x="190" y="800" width="1220" height="130" rx="14" style="fill:color-mix(in srgb,var(--accent) 28%,var(--surface-2))"/><rect x="170" y="780" width="1260" height="40" rx="12" style="fill:var(--accent)"/>
+<path d="M290 215H436L375 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--accent);stroke:var(--accent)"/>
+<path d="M436 215H581L545 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--surface);stroke:var(--accent)"/>
+<path d="M581 215H727L715 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--accent);stroke:var(--accent)"/>
+<path d="M727 215H873L885 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--surface);stroke:var(--accent)"/>
+<path d="M873 215H1019L1055 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--accent);stroke:var(--accent)"/>
+<path d="M1019 215H1164L1225 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--surface);stroke:var(--accent)"/>
+<path d="M1164 215H1310L1395 370a85 62 0 0 1 -170 0Z" stroke-width="6" stroke-linejoin="round" style="fill:var(--accent);stroke:var(--accent)"/>
+<path d="M124 470H640a34 34 0 0 1 34 34V566a34 34 0 0 1 -34 34H190L120 646V600A34 34 0 0 1 90 566V504A34 34 0 0 1 124 470Z" stroke-width="6" style="fill:var(--surface-2);stroke:var(--accent)"/>
+<text x="382" y="553" font-size="62" font-weight="600" text-anchor="middle" style="font-family:var(--font-sans);fill:var(--text)">Minggu buka?</text>
+<rect x="330" y="634" width="560" height="120" rx="34" style="fill:var(--accent)"/>
+<text x="610" y="713" font-size="58" font-weight="600" text-anchor="middle" style="font-family:var(--font-sans);fill:var(--bg)">Saya tanya admin</text>
+<path d="M905 694H975M948 662L982 694L948 726" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent)"/>
+</svg>

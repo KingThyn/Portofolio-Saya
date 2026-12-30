@@ -3,7 +3,7 @@ title: "Pembaca Struk Belanja"
 category: ai
 status: segera
 placeholder: true
-summary: "Memotret struk lalu mengubahnya menjadi catatan pengeluaran yang rapi dan terkategori."
+summary: "Foto struk belanja diubah menjadi catatan pengeluaran per kategori."
 tech: ["Python", "OCR", "LLM"]
 order: 17
 ---

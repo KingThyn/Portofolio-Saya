@@ -20,6 +20,7 @@ npm run build    # cek tipe + build ke folder dist/
 | Foto profil | taruh di `public/profile.jpg`, lalu isi `photo: '/profile.jpg'` di `src/data/site.ts` |
 | Warna tema (malam: Tokyo Night, siang: Ocean Blue) | bagian atas `src/styles/global.css` |
 | Project | satu file Markdown per project di `src/content/projects/` |
+| Gambar project | `src/assets/covers/<nama file project>.svg`, atau gambar asli di `public/covers/` lewat `cover: { file, alt }` di file project |
 
 Untuk mengisi slot project: buka file yang berisi `placeholder: true`, ganti judul, ringkasan, teknologi, `repo`/`demo`,
 lalu set `placeholder: false` dan `status: rilis`. Untuk project baru, salin salah satu file dan beri nama baru.

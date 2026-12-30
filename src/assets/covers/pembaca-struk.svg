@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path d="M210 220H690V880L670 925L650 880L630 925L610 880L590 925L570 880L550 925L530 880L510 925L490 880L470 925L450 880L430 925L410 880L390 925L370 880L350 925L330 880L310 925L290 880L270 925L250 880L230 925L210 880Z" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5;stroke-linejoin:round" transform="rotate(-3 450 570)"/>
+<g transform="rotate(-3 450 570)"><text x="450" y="310" text-anchor="middle" style="font-family:var(--font-mono);font-size:62px;font-weight:700;fill:var(--text)">STRUK</text><path d="M260 350H640" style="fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 16"/><g transform="translate(285 420) scale(1)"><circle r="26" style="fill:var(--accent)"/></g><rect x="335" y="407" width="170" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><rect x="570" y="407" width="70" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><g transform="translate(285 515) scale(1)"><rect x="-25" y="-25" width="50" height="50" rx="8" style="fill:var(--accent)"/></g><rect x="335" y="502" width="130" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><rect x="570" y="502" width="70" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><g transform="translate(285 610) scale(1)"><path d="M0-30 30 24H-30Z" style="fill:var(--accent);stroke:var(--accent);stroke-width:6;stroke-linejoin:round"/></g><rect x="335" y="597" width="190" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><rect x="570" y="597" width="70" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><g transform="translate(285 705) scale(1)"><circle r="26" style="fill:var(--accent)"/></g><rect x="335" y="692" width="120" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><rect x="570" y="692" width="70" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/><path d="M260 765H640" style="fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 16"/><rect x="260" y="798" width="140" height="36" rx="10" style="fill:var(--text)"/><rect x="520" y="798" width="120" height="36" rx="10" style="fill:var(--text)"/></g>
+<rect x="140" y="470" width="620" height="95" rx="0" style="fill:color-mix(in srgb,var(--accent) 22%,transparent)"/>
+<rect x="140" y="561" width="620" height="12" rx="6" style="fill:var(--accent)"/>
+<path d="M790 567H860M836 541L862 567L836 593" style="fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-linejoin:round"/>
+<rect x="910" y="235" width="540" height="190" rx="28" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5"/>
+<rect x="910" y="235" width="130" height="190" rx="28" style="fill:color-mix(in srgb,var(--accent) 20%,transparent)"/>
+<g transform="translate(975 332) scale(1.45)"><circle r="26" style="fill:var(--accent)"/></g>
+<text x="1075" y="318" text-anchor="start" style="font-family:var(--font-sans);font-size:60px;font-weight:600;fill:var(--text)">Makanan</text>
+<rect x="1075" y="352" width="220" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="1345" y="352" width="65" height="26" rx="13" style="fill:var(--accent)"/>
+<rect x="910" y="470" width="540" height="190" rx="28" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5"/>
+<rect x="910" y="470" width="130" height="190" rx="28" style="fill:color-mix(in srgb,var(--accent) 20%,transparent)"/>
+<g transform="translate(975 567) scale(1.45)"><rect x="-25" y="-25" width="50" height="50" rx="8" style="fill:var(--accent)"/></g>
+<text x="1075" y="553" text-anchor="start" style="font-family:var(--font-sans);font-size:60px;font-weight:600;fill:var(--text)">Rumah</text>
+<rect x="1075" y="587" width="185" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="1345" y="587" width="65" height="26" rx="13" style="fill:var(--accent)"/>
+<rect x="910" y="705" width="540" height="190" rx="28" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5"/>
+<rect x="910" y="705" width="130" height="190" rx="28" style="fill:color-mix(in srgb,var(--accent) 20%,transparent)"/>
+<g transform="translate(975 802) scale(1.45)"><path d="M0-30 30 24H-30Z" style="fill:var(--accent);stroke:var(--accent);stroke-width:6;stroke-linejoin:round"/></g>
+<text x="1075" y="788" text-anchor="start" style="font-family:var(--font-sans);font-size:60px;font-weight:600;fill:var(--text)">Transpor</text>
+<rect x="1075" y="822" width="150" height="26" rx="13" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="1345" y="822" width="65" height="26" rx="13" style="fill:var(--accent)"/>
+</svg>

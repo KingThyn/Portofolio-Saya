@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Price from '../../components/Price.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
 import { categories, statuses, url, site } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -14,7 +15,7 @@ const d = project.data;
 const { Content } = await render(project);
 ---
 
-<Base title={`${d.title} | ${site.name}`} description={d.summary}>
+<Base title={`${d.title} | ${site.name}`} description={d.summary} image={d.cover ? `covers/${d.cover.file}` : undefined}>
   <article class="mx-auto max-w-3xl px-5 pt-28 pb-20" style={`--accent: var(--${d.category})`}>
     <a href={`${url()}#project`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-text">
       <Icon name="arrowLeft" size={16} /> Kembali ke project
@@ -34,13 +35,24 @@ const { Content } = await render(project);
     <p class="mt-4 text-lg text-muted">{d.summary}</p>
 
     {
+      d.shots.length === 0 && (
+        <figure class="mt-8">
+          <div class="card relative aspect-[16/10] overflow-hidden">
+            <ProjectCover project={project} class="absolute inset-0" />
+          </div>
+          {d.placeholder && <figcaption class="mt-2 text-sm text-muted">Ilustrasi konsep, bukan tampilan jadi.</figcaption>}
+        </figure>
+      )
+    }
+
+    {
       d.placeholder && (
         <div class="mt-8 rounded-2xl border border-dashed p-5 text-sm" style="border-color: var(--accent)">
           <p class="font-semibold" style="color: var(--accent)">
-            Segera hadir
+            Belum dibuat
           </p>
           <p class="mt-1 text-muted">
-            Project ini sedang direncanakan. Halaman akan diperbarui begitu project-nya selesai.
+            Project ini masih direncanakan. Halaman ini diperbarui setelah project-nya selesai.
           </p>
         </div>
       )
@@ -55,7 +67,7 @@ const { Content } = await render(project);
             <li class="w-52 shrink-0 snap-center sm:w-60">
               <img
                 src={url(`apps/${project.id}/${shot.file}`)}
-                alt={shot.alt}
+                alt={`Layar ${d.title}: ${shot.alt}`}
                 width="540"
                 height="1160"
                 class="h-auto w-full rounded-2xl border border-line"

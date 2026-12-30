@@ -1,18 +1,32 @@
-// Service worker sederhana: halaman selalu ambil versi terbaru dari internet dulu
-// (cadangan offline dari cache), aset statis disajikan dari cache.
-const CACHE = 'lutfi-portfolio-v3';
+// Service worker sederhana:
+// - file ber-hash di _astro/ isinya tidak pernah berubah, jadi diambil dari cache dulu
+// - halaman, gambar, dan lainnya ambil versi terbaru dulu, cache hanya cadangan offline
+const CACHE = 'lutfi-portfolio-v4';
 const SCOPE = new URL(self.registration.scope).pathname;
 
+async function precache() {
+  const cache = await caches.open(CACHE);
+  const res = await fetch(SCOPE, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`Precache gagal: HTTP ${res.status}`);
+  const html = await res.clone().text();
+  await cache.put(SCOPE, res);
+  // CSS dan JS beranda ikut disimpan supaya tampilan offline tetap utuh
+  const assets = [...html.matchAll(/(?:href|src)="([^"]+\/_astro\/[^"]+\.(?:css|js))"/g)].map((m) => m[1]);
+  await cache.addAll([...new Set(assets)]);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll([SCOPE])));
+  event.waitUntil(precache());
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -22,30 +36,26 @@ self.addEventListener('fetch', (event) => {
   // File game Godot (wasm ~30 MB) tidak di-cache di sini supaya update game langsung terpakai.
   if (url.pathname.startsWith(SCOPE + 'games/')) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match(SCOPE))),
-    );
+  // Tanpa ?query supaya tautan ber-utm tidak menumpuk di cache
+  const key = url.origin + url.pathname;
+  const fetchAndStore = async () => {
+    const res = await fetch(req);
+    if (res.status === 200) {
+      const copy = res.clone();
+      event.waitUntil(caches.open(CACHE).then((c) => c.put(key, copy)));
+    }
+    return res;
+  };
+
+  if (url.pathname.startsWith(SCOPE + '_astro/')) {
+    event.respondWith(caches.match(key).then((cached) => cached || fetchAndStore()));
     return;
   }
-
   event.respondWith(
-    caches.match(req).then(
-      (cached) =>
-        cached ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
-    ),
+    fetchAndStore().catch(async (err) => {
+      const cached = (await caches.match(key)) || (req.mode === 'navigate' && (await caches.match(SCOPE)));
+      if (cached) return cached;
+      throw err;
+    }),
   );
 });

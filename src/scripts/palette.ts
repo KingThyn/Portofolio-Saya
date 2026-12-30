@@ -15,10 +15,14 @@ export function initPalette({ toggleTheme, copyText }: Deps) {
   const visible = () => items.filter((i) => !i.hidden);
   const select = (i: number) => {
     const list = visible();
-    if (!list.length) return;
+    if (!list.length) {
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
     index = (i + list.length) % list.length;
     items.forEach((it) => it.setAttribute('aria-selected', 'false'));
     list[index].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', list[index].id);
     list[index].scrollIntoView({ block: 'nearest' });
   };
   const filter = () => {
@@ -35,7 +39,11 @@ export function initPalette({ toggleTheme, copyText }: Deps) {
     window.dispatchEvent(new Event('lenis:stop'));
     input.focus();
   };
-  const close = () => dialog.close();
+  const close = () => {
+    dialog.close();
+    // Event 'close' datang belakangan; scroll harus aktif sebelum tautan dijalankan
+    window.dispatchEvent(new Event('lenis:start'));
+  };
   dialog.addEventListener('close', () => window.dispatchEvent(new Event('lenis:start')));
 
   const run = (item: HTMLElement) => {
@@ -64,7 +72,7 @@ export function initPalette({ toggleTheme, copyText }: Deps) {
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); select(index + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); select(index - 1); }
-    else if (e.key === 'Enter') {
+    else if (e.key === 'Enter' && e.target === input) {
       const cur = visible()[index];
       if (cur) { e.preventDefault(); run(cur); }
     }

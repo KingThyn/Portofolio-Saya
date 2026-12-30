@@ -18,20 +18,19 @@ const count = (id: string) => (id === 'all' ? projects.length : projects.filter(
   <SectionHead
     label="03 / Project"
     title="Aplikasi, AI, game, dan web."
-    text="Kartu bergaris putus-putus adalah project yang masih direncanakan dan segera menyusul."
+    text="Kartu bergaris putus-putus adalah project yang masih direncanakan."
   />
 
-  <div data-reveal role="tablist" aria-label="Filter project" class="mb-8 flex flex-wrap gap-2">
+  <div data-reveal role="group" aria-label="Filter project" class="mb-8 flex flex-wrap gap-2">
     {
       filters.map((f, i) => (
         <button
           type="button"
-          role="tab"
-          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-pressed={i === 0 ? 'true' : 'false'}
           data-filter={f.id}
-          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-text aria-selected:border-ai aria-selected:bg-ai aria-selected:text-on-accent"
+          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-text aria-pressed:border-ai aria-pressed:bg-ai aria-pressed:text-on-accent"
         >
-          {f.label} <span class="ml-1 font-mono text-xs opacity-70">{count(f.id)}</span>
+          {f.label} <span class="ml-1 font-mono text-xs">{count(f.id)}</span>
         </button>
       ))
     }
@@ -58,16 +57,18 @@ const count = (id: string) => (id === 'all' ? projects.length : projects.filter(
   const items = [...document.querySelectorAll<HTMLElement>('[data-project-list] > li')];
   const list = document.querySelector<HTMLElement>('[data-project-list]');
   const apply = (id: string) => {
-    buttons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === id)));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
     items.forEach((li) => (li.hidden = id !== 'all' && li.dataset.category !== id));
     list?.scrollTo({ left: 0 });
+    window.dispatchEvent(new Event('layoutchange'));
   };
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
-      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
       const id = b.dataset.filter!;
       if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        doc.startViewTransition(() => apply(id));
+        // Klik beruntun membatalkan transisi sebelumnya; itu bukan error
+        doc.startViewTransition(() => apply(id)).ready.catch(() => {});
       } else apply(id);
     }),
   );

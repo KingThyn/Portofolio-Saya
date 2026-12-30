@@ -10,8 +10,8 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 <section id="kontak" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
   <SectionHead
     label="05 / Kontak"
-    title="Ayo ngobrol."
-    text="Punya ide project, tawaran kolaborasi, atau sekadar ingin menyapa? Kirim pesan di sini."
+    title="Kirim pesan."
+    text="Untuk ide project atau tawaran kolaborasi, isi form ini atau tulis langsung ke email saya."
   />
 
   <div class="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -54,11 +54,12 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
       </div>
       <label class="grid gap-1.5 text-sm">
         <span class="text-muted">Pesan</span>
-        <textarea name="message" rows="5" required class="field resize-y" placeholder="Tulis pesanmu..."></textarea>
+        <textarea data-lenis-prevent name="message" rows="5" required class="field resize-y" placeholder="Tulis pesanmu..."></textarea>
       </label>
       <!-- jebakan bot -->
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
       <div class="flex flex-wrap items-center justify-between gap-3">
+        <noscript><p class="text-sm text-muted">Form ini butuh JavaScript. Kirim lewat alamat email di atas.</p></noscript>
         <p data-form-status class="text-sm text-muted" role="status" aria-live="polite"></p>
         <button type="submit" class="btn btn-primary">
           <Icon name="send" size={16} /> Kirim pesan
@@ -130,7 +131,7 @@ const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
         const json = await res.json();
         if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
         form.reset();
-        setStatus('Terkirim! Terima kasih, saya akan segera membalas.', true);
+        setStatus('Pesan terkirim. Terima kasih.', true);
       } catch (err) {
         console.error('Form kontak gagal terkirim:', err);
         setStatus(`Gagal mengirim (${(err as Error).message}). Coba lagi, atau email langsung.`, false);

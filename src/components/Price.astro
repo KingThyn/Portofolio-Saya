@@ -13,7 +13,7 @@ const { title, price, salePrice, buy, class: className } = Astro.props;
 ---
 
 <div class:list={['flex flex-wrap items-center justify-between gap-3', className]}>
-  <p class="flex items-baseline gap-2">
+  <p class="flex flex-wrap items-baseline gap-2">
     {salePrice && <s class="text-sm text-muted"><span class="sr-only">Harga normal </span>{rupiah(price)}</s>}
     <strong class="text-xl" style="color: var(--accent)">
       {salePrice && <span class="sr-only">Harga sale </span>}{rupiah(salePrice ?? price)}

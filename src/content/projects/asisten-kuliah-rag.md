@@ -3,7 +3,7 @@ title: "Asisten Kuliah RAG"
 category: ai
 status: segera
 placeholder: true
-summary: "Asisten tanya-jawab yang menjawab dari materi kuliah atau PDF sendiri, lengkap dengan sumber halamannya."
+summary: "Tanya jawab dari materi kuliah atau PDF milikmu. Jawabannya menyebut halaman sumber."
 tech: ["Python", "LLM", "RAG"]
 order: 10
 ---

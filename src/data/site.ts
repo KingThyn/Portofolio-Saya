@@ -4,7 +4,7 @@ export const site = {
   shortName: 'Lutfi',
   roles: ['AI Engineer', 'Game Developer', 'Unity & Godot', 'Web Developer'],
   tagline:
-    'Membangun aplikasi cerdas dan game yang seru dimainkan. Saat ini sedang belajar dan menyiapkan project pertama.',
+    'Saya membuat aplikasi Android, website, dan game, sambil belajar AI engineering.',
   location: 'Tasikmalaya, Indonesia',
   email: 'lutfimuza980@gmail.com',
   // Foto profil: taruh file di public/profile.jpg lalu isi '/profile.jpg'. Kosong = tampil inisial.
@@ -17,9 +17,9 @@ export const site = {
 };
 
 export const about = [
-  'Halo! Saya Lutfi, mahasiswa UBSI Kota Tasikmalaya yang tertarik pada dua dunia: kecerdasan buatan dan pembuatan game.',
-  'Di sisi game, saya bereksperimen dengan Unity dan Godot. Di sisi AI, saya sedang mendalami cara membangun aplikasi yang memanfaatkan model bahasa dan machine learning.',
-  'Portofolio ini akan terus bertambah seiring project yang saya selesaikan.',
+  'Halo! Saya Lutfi, mahasiswa UBSI Kota Tasikmalaya. Tiga aplikasi Android saya sudah rilis: Umix, Muhasabah, dan MediaCrate.',
+  'Untuk game, saya memakai Godot dan Unity. Yang sedang dikerjakan adalah Ravenmoor, RPG 2D dengan Godot. Versi sementaranya bisa dimainkan di situs ini.',
+  'Untuk AI, saya masih belajar membuat aplikasi dengan model bahasa dan machine learning. Project AI di halaman ini masih berupa rencana.',
 ];
 
 export const timeline = [
@@ -57,7 +57,7 @@ export const categories = {
 export const statuses = {
   rilis: 'Rilis',
   dikembangkan: 'Dikembangkan',
-  segera: 'Segera hadir',
+  segera: 'Direncanakan',
 } as const;
 
 export const rupiah = (n: number) => `Rp${n.toLocaleString('id-ID')}`;

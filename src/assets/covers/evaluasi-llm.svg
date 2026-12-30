@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect x="130" y="220" width="1340" height="700" rx="36" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,transparent);stroke-width:4"/>
+<path d="M130 350V256a36 36 0 0 1 36-36H1434a36 36 0 0 1 36 36V350Z" style="fill:var(--surface-2)"/>
+<text x="190" y="304" text-anchor="start" font-size="54" font-weight="600" style="fill:var(--muted);font-family:var(--font-sans)">Kasus uji</text>
+<text x="790" y="304" text-anchor="middle" font-size="54" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Model A</text>
+<text x="1050" y="304" text-anchor="middle" font-size="54" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Model B</text>
+<text x="1310" y="304" text-anchor="middle" font-size="54" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Model C</text>
+<text x="190" y="465" text-anchor="start" font-size="60" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Ringkas</text>
+<circle cx="790" cy="445" r="62" style="fill:var(--accent)"/>
+<path d="M762 447l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+<circle cx="1050" cy="445" r="58" stroke-width="7" style="fill:none;stroke:var(--muted)"/>
+<path d="M1030 425l40 40m0-40l-40 40" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--muted)"/>
+<circle cx="1310" cy="445" r="62" style="fill:var(--accent)"/>
+<path d="M1282 447l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+<path d="M130 540H1470" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--line)"/>
+<text x="190" y="655" text-anchor="start" font-size="60" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Terjemah</text>
+<circle cx="790" cy="635" r="62" style="fill:var(--accent)"/>
+<path d="M762 637l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+<circle cx="1050" cy="635" r="62" style="fill:var(--accent)"/>
+<path d="M1022 637l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+<circle cx="1310" cy="635" r="58" stroke-width="7" style="fill:none;stroke:var(--muted)"/>
+<path d="M1290 615l40 40m0-40l-40 40" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--muted)"/>
+<path d="M130 730H1470" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--line)"/>
+<text x="190" y="845" text-anchor="start" font-size="60" font-weight="600" style="fill:var(--text);font-family:var(--font-sans)">Format</text>
+<circle cx="790" cy="825" r="58" stroke-width="7" style="fill:none;stroke:var(--muted)"/>
+<path d="M770 805l40 40m0-40l-40 40" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--muted)"/>
+<circle cx="1050" cy="825" r="62" style="fill:var(--accent)"/>
+<path d="M1022 827l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+<circle cx="1310" cy="825" r="62" style="fill:var(--accent)"/>
+<path d="M1282 827l20 22 38-44" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--surface)"/>
+</svg>

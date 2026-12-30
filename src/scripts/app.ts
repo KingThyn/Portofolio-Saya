@@ -6,16 +6,20 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* ---------- Tema ---------- */
 function setTheme(theme: 'light' | 'dark') {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('theme', theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Penyimpanan diblokir browser: tema tetap berganti, hanya tidak diingat
+  }
   const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
   if (meta) meta.content = theme === 'light' ? '#f0fafd' : '#08061c';
   document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
 }
 export function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
   if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    doc.startViewTransition(() => setTheme(next));
+    doc.startViewTransition(() => setTheme(next)).ready.catch(() => {});
   } else {
     setTheme(next);
   }
@@ -59,7 +63,10 @@ onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
 /* ---------- Menu aktif sesuai bagian yang terlihat ---------- */
-const sections = [...document.querySelectorAll<HTMLElement>('section[id]')];
+// Bagian tanpa menu sendiri (Skill) diabaikan, jadi menu sebelumnya tetap menyala
+const sections = [...document.querySelectorAll<HTMLElement>('section[id]')].filter((s) =>
+  document.querySelector(`[data-nav="${s.id}"]`),
+);
 if (sections.length) {
   const links = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
   const io = new IntersectionObserver(

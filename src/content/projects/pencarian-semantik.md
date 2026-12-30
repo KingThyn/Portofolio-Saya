@@ -3,7 +3,7 @@ title: "Pencarian Semantik"
 category: ai
 status: segera
 placeholder: true
-summary: "Mesin pencari yang memahami maksud kalimat, bukan sekadar mencocokkan kata kunci."
+summary: "Mesin pencari yang menemukan kalimat bermakna sama, walau kata-katanya berbeda."
 tech: ["Python", "Embeddings", "Vector Database"]
 order: 16
 ---

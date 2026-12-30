@@ -22,6 +22,8 @@ const projects = defineCollection({
     buy: z.url().optional(),
     // Screenshot di public/apps/<nama file>/. Tiga pertama tampil di kartu, yang kedua di tengah.
     shots: z.array(z.object({ file: z.string(), alt: z.string() })).default([]),
+    // Gambar sampul asli di public/covers/. Kosong = ilustrasi src/assets/covers/<nama file>.svg.
+    cover: z.object({ file: z.string(), alt: z.string() }).optional(),
     order: z.number().default(99),
   }),
 });

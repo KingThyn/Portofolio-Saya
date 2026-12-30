@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import Price from './Price.astro';
+import ProjectCover from './ProjectCover.astro';
 import { categories, statuses, url } from '../data/site';
 
 interface Props {
@@ -9,7 +10,6 @@ interface Props {
 }
 const { project } = Astro.props;
 const d = project.data;
-const icon = ({ app: 'phone', ai: 'cpu', game: 'gamepad', web: 'code' } as const)[d.category];
 ---
 
 <article
@@ -47,12 +47,7 @@ const icon = ({ app: 'phone', ai: 'cpu', game: 'gamepad', web: 'code' } as const
           ))}
         </div>
       ) : (
-        <span
-          class="relative grid size-16 place-items-center rounded-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-          style="background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent)"
-        >
-          <Icon name={icon} size={30} />
-        </span>
+        <ProjectCover project={project} class="absolute inset-0 transition-transform duration-500 group-hover:scale-105" />
       )
     }
     <span class="chip absolute left-3 top-3 z-20 !bg-surface/80 backdrop-blur" style="color: var(--accent)">

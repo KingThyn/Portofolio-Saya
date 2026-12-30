@@ -10,6 +10,6 @@ order: 13
 
 ## Yang direncanakan
 
-- Jawaban diambil dari data toko, bukan tebakan model.
+- Jawaban diambil dari data toko.
 - Percakapan rumit diteruskan ke admin.
-- Data produk mudah diperbarui pemilik toko.
+- Pemilik toko bisa memperbarui data produk.

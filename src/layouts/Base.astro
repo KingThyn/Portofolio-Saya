@@ -8,12 +8,17 @@ import { navItems } from '../data/nav';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  noindex?: boolean;
 }
 const {
   title = `${site.name} | AI Engineer & Game Developer`,
   description = site.tagline,
+  image = 'og.jpg',
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(image), Astro.site);
 const year = new Date().getFullYear();
 ---
 
@@ -24,7 +29,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#08061c" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
@@ -37,12 +42,15 @@ const year = new Date().getFullYear();
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="id_ID" />
     <script is:inline>
       // Pasang tema sebelum halaman tampil supaya tidak berkedip
       (function () {
-        var t = localStorage.getItem('theme');
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) { /* penyimpanan diblokir */ }
         if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
         document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f0fafd' : '#08061c';
@@ -63,7 +71,7 @@ const year = new Date().getFullYear();
       style="padding-top: env(safe-area-inset-top)"
     >
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <a href={url()} class="group flex items-center gap-2 font-mono text-sm font-semibold" aria-label="Ke beranda">
+        <a href={url()} class="group flex items-center gap-2 font-mono text-sm font-semibold" aria-label="lutfi.dev, ke beranda">
           <span
             class="grid size-8 place-items-center rounded-lg bg-ai font-sans text-base font-bold text-on-accent transition-transform group-hover:rotate-6"
             >L</span
@@ -94,7 +102,7 @@ const year = new Date().getFullYear();
             type="button"
             data-palette-open
             class="flex h-10 items-center gap-2 rounded-full border border-line bg-surface/70 px-3 text-sm text-muted backdrop-blur-xl transition-colors hover:text-text"
-            aria-label="Buka pencarian cepat"
+            aria-label="Pencarian cepat (Ctrl K)"
           >
             <Icon name="search" size={18} />
             <kbd class="hidden font-mono text-xs lg:inline">Ctrl K</kbd>
@@ -112,7 +120,7 @@ const year = new Date().getFullYear();
       </div>
     </header>
 
-    <main id="isi">
+    <main id="isi" tabindex="-1" class="outline-none">
       <slot />
     </main>
 

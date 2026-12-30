@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { url } from '../data/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  class?: string;
+}
+const { project, class: className } = Astro.props;
+const { cover, title, category } = project.data;
+
+// SVG disisipkan langsung ke HTML supaya warnanya ikut tema siang/malam.
+const svgs = import.meta.glob<string>('../assets/covers/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = svgs[`../assets/covers/${project.id}.svg`];
+const icon = ({ app: 'phone', ai: 'cpu', game: 'gamepad', web: 'code' } as const)[category];
+---
+
+{
+  cover ? (
+    <img
+      src={url(`covers/${cover.file}`)}
+      alt={cover.alt}
+      width="1280"
+      height="800"
+      loading="lazy"
+      decoding="async"
+      class:list={['size-full object-cover object-top', className]}
+    />
+  ) : svg ? (
+    <div role="img" aria-label={`Ilustrasi ${title}`} class:list={['[&>svg]:size-full', className]} set:html={svg} />
+  ) : (
+    <div class:list={['grid place-items-center', className]} style="color: var(--accent)">
+      <Icon name={icon} size={48} />
+    </div>
+  )
+}

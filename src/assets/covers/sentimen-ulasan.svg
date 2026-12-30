@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path d="M800 440C800 530 330 460 330 560" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 22"/>
+<path d="M306 548L330 574L354 548" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M800 440V560" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 22"/>
+<path d="M776 548L800 574L824 548" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M800 440C800 530 1270 460 1270 560" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 22"/>
+<path d="M1246 548L1270 574L1294 548" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M430 215H1170Q1200 215 1200 245V375Q1200 405 1170 405H850L800 455L750 405H430Q400 405 400 375V245Q400 215 430 215Z" style="fill:var(--surface);stroke:var(--accent);stroke-width:8;stroke-linejoin:round"/>
+<text x="800" y="332" text-anchor="middle" style="font-family:var(--font-sans);font-size:72px;font-weight:600;fill:var(--text)">brgnya bagus bgt</text>
+<rect x="168" y="640" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(3 330 720)"/>
+<rect x="152" y="624" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(-3 330 704)"/>
+<rect x="160" y="608" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(0 330 688)"/>
+<g transform="translate(235 690)"><circle r="46" style="fill:var(--accent)"/><circle cx="-16" cy="-12" r="6" style="fill:var(--surface)"/><circle cx="16" cy="-12" r="6" style="fill:var(--surface)"/><path d="M-20 10Q0 34 20 10" style="fill:none;stroke:var(--surface);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/></g>
+<rect x="305" y="660" width="150" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="305" y="700" width="100" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<path d="M125 760V880Q125 915 160 915H500Q535 915 535 880V760Z" style="fill:color-mix(in srgb,var(--accent) 20%,var(--surface));stroke:var(--accent);stroke-width:6;stroke-linejoin:round"/>
+<text x="330" y="860" text-anchor="middle" style="font-family:var(--font-sans);font-size:64px;font-weight:600;fill:var(--text)">Positif</text>
+<rect x="638" y="640" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(3 800 720)"/>
+<rect x="622" y="624" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(-3 800 704)"/>
+<rect x="630" y="608" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(0 800 688)"/>
+<g transform="translate(705 690)"><circle r="46" style="fill:var(--accent)"/><circle cx="-16" cy="-12" r="6" style="fill:var(--surface)"/><circle cx="16" cy="-12" r="6" style="fill:var(--surface)"/><path d="M-20 17H20" style="fill:none;stroke:var(--surface);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/></g>
+<rect x="775" y="660" width="150" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="775" y="700" width="100" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<path d="M595 760V880Q595 915 630 915H970Q1005 915 1005 880V760Z" style="fill:color-mix(in srgb,var(--accent) 20%,var(--surface));stroke:var(--accent);stroke-width:6;stroke-linejoin:round"/>
+<text x="800" y="860" text-anchor="middle" style="font-family:var(--font-sans);font-size:64px;font-weight:600;fill:var(--text)">Netral</text>
+<rect x="1108" y="640" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(3 1270 720)"/>
+<rect x="1092" y="624" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(-3 1270 704)"/>
+<rect x="1100" y="608" width="340" height="165" rx="22" style="fill:var(--surface);stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:5" transform="rotate(0 1270 688)"/>
+<g transform="translate(1175 690)"><circle r="46" style="fill:var(--accent)"/><circle cx="-16" cy="-12" r="6" style="fill:var(--surface)"/><circle cx="16" cy="-12" r="6" style="fill:var(--surface)"/><path d="M-20 25Q0 1 20 25" style="fill:none;stroke:var(--surface);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/></g>
+<rect x="1245" y="660" width="150" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<rect x="1245" y="700" width="100" height="24" rx="12" style="fill:color-mix(in srgb,var(--text) 24%,var(--surface))"/>
+<path d="M1065 760V880Q1065 915 1100 915H1440Q1475 915 1475 880V760Z" style="fill:color-mix(in srgb,var(--accent) 20%,var(--surface));stroke:var(--accent);stroke-width:6;stroke-linejoin:round"/>
+<text x="1270" y="860" text-anchor="middle" style="font-family:var(--font-sans);font-size:64px;font-weight:600;fill:var(--text)">Negatif</text>
+</svg>

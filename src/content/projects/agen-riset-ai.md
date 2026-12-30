@@ -3,7 +3,7 @@ title: "Agen Riset AI"
 category: ai
 status: segera
 placeholder: true
-summary: "AI agent yang memecah pertanyaan, mencari sumber, lalu menyusun ringkasan beserta rujukannya."
+summary: "Agen AI yang memecah pertanyaan, mencari sumber, lalu menyusun ringkasan dengan rujukan."
 tech: ["Python", "LLM", "AI Agent"]
 order: 12
 ---

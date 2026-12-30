@@ -11,8 +11,8 @@ const cover = `${base}/games/ravenmoor/cover.jpg`;
 <section id="main" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
   <SectionHead
     label="04 / Playground"
-    title="Jelajahi Ravenmoor."
-    text="RPG 2D top-down ala Ultima buatan sendiri dengan Godot 4 dan GDScript. Jalan-jalan di kota, masuk ke rumah warga, dan ajak NPC bicara."
+    title="Main Ravenmoor di browser."
+    text="RPG 2D bergaya Ultima, saya buat dengan Godot 4. Ajak warga kota bicara, terima quest, lalu lawan bandit di Hutan Kelam."
   />
 
   <div data-reveal data-godot class="card overflow-hidden">
@@ -21,6 +21,10 @@ const cover = `${base}/games/ravenmoor/cover.jpg`;
         <strong class="text-ai">Ravenmoor</strong>
         <span class="text-muted">WASD / panah: jalan</span>
         <span class="text-muted">E / Spasi: bicara</span>
+        <span class="text-muted">J / klik: serang</span>
+        <span class="text-muted">Q: ganti senjata</span>
+        <span class="text-muted">H: ramuan</span>
+        <span class="text-muted">Esc: menu</span>
       </div>
       <button
         type="button"
@@ -32,16 +36,16 @@ const cover = `${base}/games/ravenmoor/cover.jpg`;
       </button>
     </div>
 
-    <div data-godot-frame class="relative aspect-video w-full bg-black">
+    <div data-godot-frame class="relative aspect-video w-full bg-black max-sm:has-[[data-godot-overlay]]:aspect-auto">
       <div
         data-godot-overlay
-        class="absolute inset-0 grid place-items-center bg-cover bg-center p-6 text-center"
+        class="absolute inset-0 grid place-items-center max-sm:static bg-cover bg-center p-6 text-center"
         style={`background-image: url('${cover}')`}
       >
-        <div class="max-w-sm rounded-2xl bg-bg/80 p-6 backdrop-blur-sm">
+        <div class="max-w-sm rounded-2xl bg-bg/90 p-6 backdrop-blur-sm">
           <h3 class="text-2xl font-bold">Ravenmoor</h3>
           <p class="mt-2 text-sm text-muted">
-            Dibuat dengan Godot 4. Game dimuat saat tombol ditekan (sekitar 10 MB). Di HP pakai D-pad di layar;
+            Game dimuat saat tombol ditekan (sekitar 10 MB). Di HP pakai D-pad di layar;
             pakai tombol Layar penuh agar lebih lega.
           </p>
           <button type="button" data-godot-start class="btn btn-primary mt-6">
@@ -77,7 +81,8 @@ const cover = `${base}/games/ravenmoor/cover.jpg`;
 
     fullBtn.addEventListener('click', () => {
       if (document.fullscreenElement) document.exitFullscreen();
-      else frame.requestFullscreen?.();
+      else if (frame.requestFullscreen) frame.requestFullscreen();
+      else window.open(gameSrc, '_blank', 'noopener'); // iPhone: tidak ada fullscreen untuk elemen
       iframe?.focus();
     });
   }

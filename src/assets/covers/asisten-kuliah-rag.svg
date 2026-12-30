@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect x="150" y="200" width="600" height="730" rx="24" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5;opacity:.5"/>
+<rect x="115" y="216" width="600" height="722" rx="24" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5;opacity:.75"/>
+<rect x="80" y="232" width="600" height="706" rx="24" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<text x="130" y="325" text-anchor="start" style="font-family:var(--font-sans);font-size:64px;font-weight:700;fill:var(--text)">Materi</text>
+<rect x="130" y="370" width="500" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="414" width="460" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="458" width="320" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="660" width="500" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="704" width="430" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="748" width="490" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="130" y="792" width="260" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="108" y="515" width="544" height="100" rx="14" style="fill:color-mix(in srgb,var(--accent) 30%,var(--surface));stroke:var(--accent);stroke-width:5"/>
+<text x="370" y="583" text-anchor="middle" style="font-family:var(--font-sans);font-size:50px;font-weight:700;fill:var(--text)">butuh cahaya</text>
+<text x="380" y="896" text-anchor="middle" style="font-family:var(--font-mono);font-size:50px;font-weight:700;fill:var(--muted)">hlm. 12</text>
+<path d="M652 565H775C835 565 835 795 890 795H948" style="fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>
+<circle cx="652" cy="565" r="17" style="fill:var(--accent)"/>
+<path d="M890 225H1480a40 40 0 0 1 40 40V415H890a40 40 0 0 1-40-40V265a40 40 0 0 1 40-40Z" style="fill:var(--surface-2);stroke:var(--line);stroke-width:5"/>
+<text x="900" y="305" text-anchor="start" style="font-family:var(--font-sans);font-size:56px;font-weight:500;fill:var(--text)">Apa yang dibutuhkan</text>
+<text x="900" y="372" text-anchor="start" style="font-family:var(--font-sans);font-size:56px;font-weight:500;fill:var(--text)">fotosintesis?</text>
+<path d="M930 500H1480a40 40 0 0 1 40 40V850a40 40 0 0 1-40 40H890V540a40 40 0 0 1 40-40Z" style="fill:var(--surface);stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-width:5"/>
+<text x="948" y="598" text-anchor="start" style="font-family:var(--font-sans);font-size:66px;font-weight:700;fill:var(--text)">Cahaya.</text>
+<rect x="948" y="645" width="500" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="948" y="689" width="360" height="18" rx="9.0" style="fill:var(--muted);opacity:0.45"/>
+<rect x="948" y="745" width="330" height="100" rx="50" style="fill:var(--accent)"/>
+<text x="1113" y="813" text-anchor="middle" style="font-family:var(--font-mono);font-size:56px;font-weight:700;fill:var(--surface)">hlm. 12</text>
+</svg>

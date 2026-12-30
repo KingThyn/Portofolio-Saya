@@ -32,6 +32,10 @@ const items: Item[] = [
     <input
       type="text"
       data-palette-input
+      role="combobox"
+      aria-expanded="true"
+      aria-autocomplete="list"
+      aria-label="Cari bagian, project, atau aksi"
       placeholder="Cari bagian, project, atau aksi..."
       class="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
       autocomplete="off"
@@ -42,12 +46,13 @@ const items: Item[] = [
       <Icon name="x" size={18} />
     </button>
   </div>
-  <ul id="palette-list" role="listbox" class="max-h-[50vh] overflow-y-auto p-2">
+  <ul id="palette-list" role="listbox" aria-label="Hasil pencarian" data-lenis-prevent class="max-h-[50vh] overflow-y-auto p-2">
     {
-      items.map((item) => (
-        <li role="option" aria-selected="false" data-palette-item data-label={item.label.toLowerCase()}>
+      items.map((item, i) => (
+        <li id={`palette-item-${i}`} role="option" aria-selected="false" data-palette-item data-label={item.label.toLowerCase()}>
           {item.href ? (
             <a
+              tabindex="-1"
               href={item.href}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener' : undefined}
@@ -59,6 +64,7 @@ const items: Item[] = [
           ) : (
             <button
               type="button"
+              tabindex="-1"
               data-action={item.action}
               class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left"
             >
@@ -77,6 +83,9 @@ const items: Item[] = [
 </dialog>
 
 <style>
+  [data-palette-input]:focus-visible {
+    outline: none;
+  }
   [data-palette-item][aria-selected='true'] > * {
     background: var(--surface-2);
     color: var(--ai);

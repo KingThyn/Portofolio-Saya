@@ -14,7 +14,7 @@ sementara data dan foto produk asli masih menunggu dari klien.
 ## Fitur
 
 - Halaman koleksi dengan filter, pencarian, dan urutan yang tersimpan di alamat halaman.
-- Halaman produk dengan pilihan warna dan ukuran, lengkap dengan stoknya.
+- Halaman produk dengan pilihan warna, ukuran, dan stoknya.
 - Keranjang belanja yang tersimpan di browser dan menjaga jumlah agar tidak melebihi stok.
 - Pemesanan lewat WhatsApp.
 - Formulir isi data untuk klien: data toko dan daftar baju bisa disalin atau dikirim lewat WhatsApp.
