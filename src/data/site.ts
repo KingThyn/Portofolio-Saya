@@ -6,7 +6,7 @@ export const site = {
   tagline:
     'Saya membuat aplikasi Android, website, dan game, sambil belajar AI engineering.',
   location: 'Tasikmalaya, Indonesia',
-  email: 'lutfimuza980@gmail.com',
+  email: 'lutfimuzaq980@gmail.com',
   // Foto profil: taruh file di public/profile.jpg lalu isi '/profile.jpg'. Kosong = tampil inisial.
   photo: '/profile.jpg',
   socials: [
