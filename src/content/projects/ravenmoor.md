@@ -11,7 +11,7 @@ order: 2
 ---
 
 RPG 2D bergaya game klasik seperti Ultima, dibuat dengan Godot 4 dan diekspor ke HTML5.
-Game masih dikembangkan. Yang sudah ada: kota awal, Hutan Kelam, dan dungeon Reruntuhan.
+Game masih dikembangkan, tetapi ceritanya sudah bisa ditamatkan. Yang sudah ada: kota awal, Hutan Kelam, dan dungeon Reruntuhan.
 
 ## Fitur
 
@@ -22,6 +22,8 @@ Game masih dikembangkan. Yang sudah ada: kota awal, Hutan Kelam, dan dungeon Rer
 - Pertarungan dengan pedang. Tiap pedang punya damage, kecepatan, peluang kritis, dan daya tahan sendiri.
 - Quest dari warga, toko ramuan, dan pandai besi untuk memperbaiki atau menempa pedang.
 - Waktu berjalan dari siang ke malam. Di hutan yang gelap, obor menerangi jalan.
+- Cerita utama sampai tamat: bebaskan Putri Elara, kalahkan Kepala Bandit Gorran, lalu lihat ringkasan permainanmu.
+- Musik dan efek suara yang seluruhnya disintesis lewat kode, tanpa sampel luar.
 - Bisa dimainkan dengan keyboard atau D-pad sentuh di HP.
 - Peta ditulis sebagai teks ASCII, dan atap serta lantai bangunan dikenali otomatis.
 - Semua sprite dan tile pixel art dibuat lewat skrip GDScript.
