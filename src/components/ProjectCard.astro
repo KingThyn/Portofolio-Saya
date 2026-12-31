@@ -15,10 +15,7 @@ const d = project.data;
 <article
   data-tilt
   data-category={d.category}
-  class:list={[
-    'card group relative flex h-full flex-col overflow-hidden transition-[transform,border-color] duration-200 will-change-transform hover:border-[var(--accent)]',
-    d.placeholder && 'border-dashed',
-  ]}
+  class="card group relative flex h-full flex-col overflow-hidden transition-[transform,border-color] duration-200 will-change-transform hover:border-[var(--accent)]"
   style={`--accent: var(--${d.category})`}
 >
   <div
@@ -68,7 +65,7 @@ const d = project.data;
     </ul>
     {d.price && <Price title={d.title} price={d.price} salePrice={d.salePrice} buy={d.buy} class="relative z-30 mt-5" />}
     <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium" style="color: var(--accent)">
-      {d.placeholder ? 'Lihat rencana' : 'Lihat detail'}
+      Lihat detail
       <Icon name="arrowRight" size={16} class="transition-transform group-hover:translate-x-1" />
     </span>
   </div>

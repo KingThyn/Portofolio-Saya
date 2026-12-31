@@ -1,6 +1,6 @@
 # Portofolio Lutfi Muzaky Arif
 
-Portofolio AI Engineer & Game Developer. Live: https://kingthyn.github.io/Portofolio-Saya/
+Portofolio pembuat aplikasi Android & game. Live: https://kingthyn.github.io/Portofolio-Saya/
 
 Dibangun dengan **Astro 7**, **Tailwind CSS 4**, **GSAP 3.15** + **Lenis**, dan **Three.js**.
 
@@ -22,8 +22,9 @@ npm run build    # cek tipe + build ke folder dist/
 | Project | satu file Markdown per project di `src/content/projects/` |
 | Gambar project | `src/assets/covers/<nama file project>.svg`, atau gambar asli di `public/covers/` lewat `cover: { file, alt }` di file project |
 
-Untuk mengisi slot project: buka file yang berisi `placeholder: true`, ganti judul, ringkasan, teknologi, `repo`/`demo`,
-lalu set `placeholder: false` dan `status: rilis`. Untuk project baru, salin salah satu file dan beri nama baru.
+File dengan `placeholder: true` tampil sebagai baris teks di daftar "Rencana", di bawah kartu project. Kalau project-nya
+sudah dibuat, buka filenya, perbarui judul, ringkasan, teknologi, dan `repo`/`demo`, lalu set `placeholder: false` dan
+`status: rilis` (atau `dikembangkan`). Project itu pindah ke kartu dan ikut dihitung di filter. Untuk project baru, salin salah satu file dan beri nama baru.
 
 ## Form kontak
 

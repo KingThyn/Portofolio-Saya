@@ -1,17 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
-import { skills } from '../data/site';
-const icons = { ai: 'cpu', game: 'gamepad', web: 'code' } as const;
+import { skills, url } from '../data/site';
+
+const titles = new Map((await getCollection('projects')).map((p) => [p.id, p.data.title]));
+const title = (id: string) => {
+  const t = titles.get(id);
+  if (!t) throw new Error(`skills di site.ts menyebut project "${id}" yang tidak ada`);
+  return t;
+};
 ---
 
 <section id="skill" class="relative py-24 md:py-32">
   <div class="mx-auto max-w-6xl px-5">
     <SectionHead
-      label="02 / Skill"
-      title="Alat yang saya pakai dan pelajari."
+      label="Skill"
+      title="Alat yang saya pakai, dan di project mana."
     />
-    <div data-stagger class="grid gap-5 md:grid-cols-3">
+    <div data-stagger class="grid items-start gap-5 md:grid-cols-3">
       {
         skills.map((s) => (
           <div class="grid">
@@ -28,12 +35,24 @@ const icons = { ai: 'cpu', game: 'gamepad', web: 'code' } as const;
               class="mb-5 grid size-12 place-items-center rounded-xl"
               style="background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent)"
             >
-              <Icon name={icons[s.accent as keyof typeof icons]} size={24} />
+              <Icon name={s.icon} size={24} />
             </div>
             <h3 class="text-xl font-semibold">{s.group}</h3>
-            <ul class="mt-5 flex flex-wrap gap-2">
+            <ul class="mt-4 divide-y divide-line">
               {s.items.map((i) => (
-                <li class="chip">{i}</li>
+                <li class="py-3 last:pb-0">
+                  <p class="font-medium">{i.tool}</p>
+                  <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+                    {i.projects.map((id) => (
+                      <a
+                        href={url(`projects/${id}/`)}
+                        class="py-1 text-muted underline decoration-line underline-offset-4 transition-colors hover:text-text"
+                      >
+                        {title(id)}
+                      </a>
+                    ))}
+                  </p>
+                </li>
               ))}
             </ul>
           </article>
@@ -41,34 +60,9 @@ const icons = { ai: 'cpu', game: 'gamepad', web: 'code' } as const;
         ))
       }
     </div>
-  </div>
-
-  <!-- Teks berjalan -->
-  <div class="mt-20 overflow-hidden border-y border-line py-5" aria-hidden="true">
-    <div class="marquee flex w-max gap-10 font-mono text-2xl font-semibold text-muted md:text-3xl">
-      {
-        [0, 1].map(() =>
-          ['Python', 'Unity', 'Godot', 'LLM', 'C#', 'GDScript', 'TypeScript', 'Astro', 'Three.js', 'GSAP'].map(
-            (t) => (
-              <span class="flex items-center gap-10">
-                {t}
-                <span class="text-ai">✦</span>
-              </span>
-            ),
-          ),
-        )
-      }
-    </div>
+    <p data-reveal class="mt-8 text-muted">
+      <span class="font-medium text-text">Sedang saya pelajari:</span>{' '}
+      Python, machine learning, aplikasi berbasis LLM, dan Unity (C#).
+    </p>
   </div>
 </section>
-
-<style>
-  .marquee {
-    animation: marquee 32s linear infinite;
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(calc(-50% - 1.25rem)) /* setengah lebar + setengah gap-10 */;
-    }
-  }
-</style>

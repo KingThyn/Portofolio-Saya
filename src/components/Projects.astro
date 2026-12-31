@@ -2,23 +2,26 @@
 import { getCollection } from 'astro:content';
 import SectionHead from './SectionHead.astro';
 import ProjectCard from './ProjectCard.astro';
+import { url } from '../data/site';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = all.filter((p) => !p.data.placeholder);
+const planned = all.filter((p) => p.data.placeholder);
+const count = (id: string) => (id === 'all' ? projects.length : projects.filter((p) => p.data.category === id).length);
+// Kategori tanpa project nyata tidak ditampilkan
 const filters = [
   { id: 'all', label: 'Semua' },
   { id: 'app', label: 'Aplikasi' },
   { id: 'ai', label: 'AI' },
   { id: 'game', label: 'Game' },
   { id: 'web', label: 'Web' },
-];
-const count = (id: string) => (id === 'all' ? projects.length : projects.filter((p) => p.data.category === id).length);
+].filter((f) => count(f.id) > 0);
 ---
 
 <section id="project" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
   <SectionHead
-    label="03 / Project"
-    title="Aplikasi, AI, game, dan web."
-    text="Kartu bergaris putus-putus adalah project yang masih direncanakan."
+    label="Project"
+    title="Aplikasi, game, dan web."
   />
 
   <div data-reveal role="group" aria-label="Filter project" class="mb-8 flex flex-wrap gap-2">
@@ -50,6 +53,29 @@ const count = (id: string) => (id === 'all' ? projects.length : projects.filter(
     }
   </ul>
   <p class="mt-2 text-center font-mono text-xs text-muted md:hidden">← geser untuk melihat lainnya →</p>
+
+  {
+    planned.length > 0 && (
+      <div class="mt-16">
+        <h3 class="text-xl font-semibold">Rencana</h3>
+        <p class="mt-2 text-muted">Belum ada yang bisa dicoba di daftar ini.</p>
+        <ul class="mt-6 divide-y divide-line border-y border-line">
+          {planned.map((p) => (
+            <li class="py-4 md:grid md:grid-cols-[16rem_1fr] md:gap-6">
+              <a
+                href={url(`projects/${p.id}/`)}
+                class="block w-fit font-medium underline decoration-line underline-offset-4 hover:decoration-current"
+                style={`view-transition-name: title-${p.id}`}
+              >
+                {p.data.title}
+              </a>
+              <p class="mt-1 text-sm leading-relaxed text-muted md:mt-0">{p.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
 </section>
 
 <script>

@@ -10,7 +10,7 @@ const initials = site.name
 ---
 
 <section id="tentang" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
-  <SectionHead label="01 / Tentang" title="Mahasiswa yang membuat aplikasi dan game." />
+  <SectionHead label="Tentang" title="Mahasiswa yang membuat aplikasi dan game." />
 
   <div class="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
     <div data-reveal class="card relative overflow-hidden p-6 md:self-start">
@@ -35,7 +35,7 @@ const initials = site.name
       </div>
       <div class="mt-6 text-center">
         <h3 class="text-xl font-semibold">{site.name}</h3>
-        <p class="mt-1 text-sm text-muted">AI Engineer &amp; Game Developer</p>
+        <p class="mt-1 text-sm text-muted">{site.role}</p>
         <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
           <Icon name="pin" size={16} />
           {site.location}

@@ -2,9 +2,9 @@
 export const site = {
   name: 'Lutfi Muzaky Arif',
   shortName: 'Lutfi',
-  roles: ['AI Engineer', 'Game Developer', 'Unity & Godot', 'Web Developer'],
+  role: 'Pembuat aplikasi Android & game',
   tagline:
-    'Saya membuat aplikasi Android, website, dan game, sambil belajar AI engineering.',
+    'Tiga aplikasi saya sudah rilis. Sekarang saya mengerjakan RPG 2D dan belajar AI.',
   location: 'Tasikmalaya, Indonesia',
   email: 'lutfimuzaq980@gmail.com',
   // Foto profil: taruh file di public/profile.jpg lalu isi '/profile.jpg'. Kosong = tampil inisial.
@@ -25,31 +25,46 @@ export const about = [
 export const timeline = [
   { when: 'Sekarang', title: 'Mahasiswa UBSI Kota Tasikmalaya', text: 'Belajar dasar pemrograman, web, dan desain UI/UX.' },
   { when: 'Sekarang', title: 'Belajar game development', text: 'Membuat prototipe game dengan Unity (C#) dan Godot (GDScript).' },
-  { when: 'Sekarang', title: 'Mendalami AI engineering', text: 'Mempelajari Python, machine learning, dan aplikasi berbasis LLM.' },
+  { when: 'Sekarang', title: 'Belajar AI', text: 'Mempelajari Python, machine learning, dan aplikasi berbasis LLM.' },
   { when: 'Des 2026', title: 'Portofolio ini dirilis', text: 'Dibangun ulang dengan Astro, Tailwind, GSAP, dan Three.js.' },
 ];
 
+// Alat yang benar-benar dipakai. `projects` berisi nama file di src/content/projects (tanpa .md).
 export const skills = [
   {
-    group: 'AI & Data',
-    accent: 'ai',
-    items: ['Python', 'Machine Learning', 'LLM & Prompt Engineering', 'RAG', 'Hugging Face', 'Jupyter'],
+    group: 'Aplikasi Android',
+    accent: 'app',
+    icon: 'phone',
+    items: [
+      { tool: 'Android', projects: ['umix', 'muhasabah', 'mediacrate'] },
+      { tool: 'Rust', projects: ['umix', 'mediacrate'] },
+      { tool: 'WebAssembly', projects: ['umix'] },
+      { tool: 'Tauri', projects: ['mediacrate'] },
+    ],
   },
   {
-    group: 'Game Development',
+    group: 'Game',
     accent: 'game',
-    items: ['Unity', 'C#', 'Godot', 'GDScript', 'Game Design', 'Level Design'],
+    icon: 'gamepad',
+    items: [
+      { tool: 'Godot 4, GDScript', projects: ['ravenmoor'] },
+    ],
   },
   {
-    group: 'Web & Tools',
+    group: 'Web',
     accent: 'web',
-    items: ['HTML & CSS', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Astro', 'Git & GitHub'],
+    icon: 'code',
+    items: [
+      { tool: 'Astro', projects: ['fariz-kh', 'portofolio-ini'] },
+      { tool: 'JavaScript, Cloudflare Workers', projects: ['fariz-kh'] },
+      { tool: 'TypeScript, Tailwind CSS, GSAP, Three.js', projects: ['portofolio-ini'] },
+    ],
   },
-];
+] as const;
 
 export const categories = {
   app: { label: 'Aplikasi', long: 'Aplikasi Android' },
-  ai: { label: 'AI', long: 'AI Engineering' },
+  ai: { label: 'AI', long: 'AI' },
   game: { label: 'Game', long: 'Game Development' },
   web: { label: 'Web', long: 'Web Development' },
 } as const;
